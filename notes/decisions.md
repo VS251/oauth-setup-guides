@@ -1,0 +1,56 @@
+# Decisions log
+
+One entry per non-obvious decision. Format:
+
+## YYYY-MM-DD: <decision>
+- **Chose:** ...
+- **Rejected:** ... because ...
+- **Traces to:** A?/J? (see `requirements.md`)
+
+## 2026-12-05: Two tabs, both Opus 5.5 medium; no Codex
+- **Chose:** builder tab + reviewer tab running `/track-review`.
+- **Rejected:** Codex as second model (grading is judgment, not code correctness); 4 parallel tabs (more output, less of Varun's thinking in it).
+- **Traces to:** J11
+
+## 2026-12-05: Repo private, deployed link gated
+- **Chose:** private repo with access on request; passcode + rate limit + cache + API spend cap on the live agent.
+- **Rejected:** public repo now (brief shared privately).
+- **Traces to:** A17, A19
+
+## 2026-12-06: Design around the moment before commitment
+- **Chose (Varun's words):** "Design around the moment before commitment, because that's the only point where the unpredictability is still cheap to act on." Ranking: (a) before commitment (managed vs own app, when to start) → (c) waiting for review, the "make progress" half → (b) setup.
+- **Setup:** links to the provider's docs and writes only what they leave out: Composio-specific steps, things only seen in the real console, and traps. Each is found by agent setup runs, dated, and routed to the moment where it changes a decision.
+- **Rejected:** a full step-by-step setup walkthrough (duplicates provider docs, goes stale fastest, adds least to the decision); setup purely linked (misses A3/A11 and the console-only findings).
+- **Traces to:** A3, A4, A5, A7, A11, A12, A15, J7, J11
+
+## 2026-12-06: Total time cap 10h, overrun reported honestly
+- **Chose:** go past the brief's 6–8h, hard cap ~10h; README states actual hours and where they went (P0 took 2h vs 1h budget).
+- **Rejected:** cutting to fit 8h now (would cut evidence work, which is graded). Fallback cuts if needed: shorter P6, 2 HITL attempts instead of 3.
+- **Traces to:** A18
+
+## 2026-12-06: Tier = ordered cause questions, per capability bundle
+- **Chose (Varun):** tier assigned by an ordered question sequence, first "yes" wins (Gated → Hard → Moderate → Easy); time derived from tier, never used to assign it; separate fields for customer gate and recurring obligation; tier per capability bundle, headline = default auth config's scopes. Full spec in `guide-schema.md`.
+- **Rejected:** a judgment table (runs would disagree on "light" vs "sensitive"); time as part of the definition (timeline reports are the noisiest evidence); folding customer gates into tier (paid per customer, outside developer's control); splitting Hard (recurring-obligation field carries the difference, 4 tiers stay consistent); one tier per app (direction of read/write difficulty varies by provider).
+- **Traces to:** A4, A5, A6, A13, J8
+
+## 2026-12-06: Sensitive-scope verification is Hard
+- **Chose:** sensitive-scope review (e.g. Gmail send) = Hard; the restricted/annual-assessment difference lives in the recurring-obligation field.
+- **Rejected:** Moderate for sensitive scopes (more flattering, but blurs "who you are" vs "what you do with data").
+- **Consequence:** Gmail send-only and read bundles are both Hard.
+- **Revised 2026-12-06 (live API spike):** dropped "no annual assessment if you only need send". Composio's `GMAIL_SEND_EMAIL` needs restricted `gmail.readonly`, so the card says "Through Composio, even send-only needs a restricted scope" (`inferred`, evidence: `tests/fixtures/composio/scopes_gmail_send.json`). Gmail stays one bundle: one tier and one obligation apply to all scopes.
+- **Traces to:** A4, A6, J8
+
+## 2026-12-06: Stack
+- **Chose:** Next.js (TypeScript) on Vercel; agent = one streamed Messages API call on `claude-opus-5-5` with server tools `web_search_20260318` + `web_fetch_20260318` and a JSON-schema output; Composio facts (managed status, default/recommended scopes) fetched by code before the model runs; library guides as JSON in repo; live guides in Vercel KV (share URL + cache).
+- **Rejected:** Python/FastAPI + separate frontend (two deploys); Streamlit (weak share URLs, prototype look); Managed Agents (single research task per request; hosting adds session cost and a beta dependency).
+- **Traces to:** A1, A2, A10, J9, J11
+
+## 2026-12-06: Quality bar enforced in code (`lib/guide.ts`)
+- **Chose:** one zod schema → TS type, runtime validation, API JSON schema; `checkGuide(input, origin)` returns errors/warnings with field paths. Origin comes from the caller, never the guide, so an agent can't produce `tested`. Stricter than the P1 bar (approved by Varun): an `unknown` answer before the first "yes" makes the tier `unknown`; every decision-critical `sourced` claim quotes the page; `irreversibleChoices` on the decision card; a stated answer can't rest on an `unknown` claim.
+- **Rejected:** checking the bar by prompt alone (unverifiable); length limits in the schema (structured outputs reject them).
+- **Traces to:** A6, A8, A13, A16, J3
+
+## 2026-12-06: Single agent call confirmed; schema shaped by API limits
+- **Chose:** keep one call (web tools + JSON schema), confirmed live. Guide schema uses "" for none and `$defs` reuse to fit structured-output limits (see sources.md, Claude API spike).
+- **Rejected:** two calls (research, then format): not needed; two schemas (nullable internal + API copy): drift.
+- **Traces to:** A10, J9

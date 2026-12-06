@@ -1,0 +1,248 @@
+{
+  "name": "Shopify",
+  "slug": "shopify",
+  "type": "native",
+  "toolkit_type": "api",
+  "enabled": true,
+  "composio_managed_auth_schemes": [],
+  "composio_managed_auth": [],
+  "auth_config_details": [
+    {
+      "name": "OAuth2",
+      "mode": "OAUTH2",
+      "required_scopes": [],
+      "fields": {
+        "auth_config_creation": {
+          "required": [
+            {
+              "name": "client_id",
+              "displayName": "Client id",
+              "type": "string",
+              "description": "Client id of the app",
+              "required": true,
+              "user_visible": true
+            },
+            {
+              "name": "client_secret",
+              "displayName": "Client secret",
+              "type": "string",
+              "description": "Client secret of the app",
+              "required": true,
+              "user_visible": true
+            }
+          ],
+          "optional": [
+            {
+              "name": "oauth_redirect_uri",
+              "displayName": "Redirect URI",
+              "type": "string",
+              "default": "https://backend.composio.dev/api/v1/auth-apps/add",
+              "description": "Add this Redirect URL to your app's OAuth allow list.",
+              "required": false,
+              "user_visible": true
+            },
+            {
+              "name": "scopes",
+              "displayName": "Scopes",
+              "type": "string",
+              "default": "read_products,write_products,read_orders,write_orders,read_customers,write_customers,read_inventory,write_inventory,read_fulfillments,write_fulfillments,read_assigned_fulfillment_orders,write_assigned_fulfillment_orders,read_content,write_content,read_themes,write_themes,read_locations,read_shipping,write_shipping,read_gift_cards,write_gift_cards,read_script_tags,write_script_tags,read_marketing_events,write_marketing_events,read_price_rules,write_price_rules,read_discounts,write_discounts,read_draft_orders,write_draft_orders,read_metaobjects,write_metaobjects,read_webhooks,write_webhooks,read_publications",
+              "description": "Scopes to request from the user, comma separated",
+              "required": false,
+              "user_visible": true
+            }
+          ]
+        },
+        "connected_account_initiation": {
+          "required": [
+            {
+              "name": "subdomain",
+              "displayName": "Store Subdomain",
+              "type": "string",
+              "description": "Your store's permanent myshopify.com name \u2014 the 'acme' in acme.myshopify.com. Find it under Settings \u2192 Domains; enter this name, not your custom domain.",
+              "required": true,
+              "is_secret": false,
+              "legacy_template_name": "shop",
+              "user_visible": true
+            }
+          ],
+          "optional": []
+        }
+      },
+      "deprecated_auth_provider_details": {
+        "token_url": "https://{{subdomain}}.myshopify.com/admin/oauth/access_token",
+        "authorization_url": "https://{{subdomain}}.myshopify.com/admin/oauth/authorize"
+      },
+      "auth_hint_url": null,
+      "is_connection_revoke_supported": false,
+      "all_scopes": null
+    },
+    {
+      "name": "shopify_s2s_oauth2",
+      "mode": "S2S_OAUTH2",
+      "required_scopes": [],
+      "fields": {
+        "auth_config_creation": {
+          "required": [
+            {
+              "name": "client_id",
+              "displayName": "Client ID",
+              "type": "string",
+              "description": "The Client ID from your Shopify Dev Dashboard app. Find it under your app's Configuration / Client credentials section in the Dev Dashboard. Required for Shopify OAuth client_credentials grant. Note: scopes are NOT requested at token-exchange time for Shopify \u2014 configure required scopes (e.g. read_products, write_products, read_orders, write_orders) in your Dev Dashboard app's Configuration or shopify.app.toml before installing the app on the store.",
+              "required": true,
+              "user_visible": true
+            },
+            {
+              "name": "client_secret",
+              "displayName": "Client Secret",
+              "type": "string",
+              "description": "The Client Secret from your Shopify Dev Dashboard app, listed alongside the Client ID. Treat as confidential. Used to obtain a short-lived (24h) access token via the client_credentials grant.",
+              "required": true,
+              "user_visible": true
+            }
+          ],
+          "optional": [
+            {
+              "name": "scopes",
+              "displayName": "Scopes",
+              "type": "string",
+              "default": "",
+              "description": "Scopes to request for the token, comma separated",
+              "required": false,
+              "user_visible": true
+            }
+          ]
+        },
+        "connected_account_initiation": {
+          "required": [
+            {
+              "name": "subdomain",
+              "displayName": "Store Subdomain",
+              "type": "string",
+              "description": "Your store's permanent myshopify.com name \u2014 the 'acme' in acme.myshopify.com. Find it under Settings \u2192 Domains; enter this name, not your custom domain.",
+              "required": true,
+              "is_secret": false,
+              "legacy_template_name": "shop",
+              "user_visible": true
+            }
+          ],
+          "optional": []
+        }
+      },
+      "auth_hint_url": null,
+      "is_connection_revoke_supported": false,
+      "all_scopes": null
+    }
+  ],
+  "auth_guide_url": null,
+  "docs_url": "https://shopify.dev/docs/api/admin-graphql",
+  "is_local_toolkit": false,
+  "base_url": "https://{{subdomain}}.myshopify.com/admin/api/2026-04",
+  "get_current_user_endpoint": "https://{{subdomain}}.myshopify.com/admin/api/2026-04/shop.json",
+  "get_current_user_endpoint_method": "GET",
+  "meta": {
+    "created_at": "Fri May 03 2024",
+    "updated_at": "Sun Dec 06 2026",
+    "description": "Shopify is an e-commerce platform. This toolkit is GraphQL-first for new Admin API automations while retaining legacy REST compatibility actions for older workflows and numeric-ID interoperability",
+    "logo": "https://logos.composio.dev/api/shopify",
+    "app_url": "https://www.shopify.com",
+    "categories": [
+      {
+        "name": "eCommerce",
+        "slug": "ecommerce"
+      }
+    ],
+    "triggers_count": 45,
+    "tools_count": 386,
+    "version": "20261203_00",
+    "available_versions": [
+      "20261203_00",
+      "20261116_00",
+      "20261112_00",
+      "20261104_00",
+      "20261101_00",
+      "20261018_00",
+      "20261014_00",
+      "20261007_00",
+      "20260925_00",
+      "20260916_00",
+      "20260831_00",
+      "20260828_00",
+      "20260807_00",
+      "20260721_00",
+      "20260717_00",
+      "20260715_00",
+      "20260616_00",
+      "20260615_00",
+      "20260506_00",
+      "20260501_00",
+      "20260429_01",
+      "20260429_00",
+      "20260422_01",
+      "20260422_00",
+      "20260414_00",
+      "20260413_00",
+      "20260410_00",
+      "20260409_00",
+      "20260407_00",
+      "20260406_00",
+      "20260403_00",
+      "20260330_00",
+      "20260323_00",
+      "20260316_00",
+      "20260312_00",
+      "20260309_00",
+      "20260227_00",
+      "20260225_02",
+      "20260225_01",
+      "20260225_00",
+      "20260223_00",
+      "20260217_00",
+      "20260211_00",
+      "20260209_00",
+      "20260203_00",
+      "20260130_00",
+      "20260127_00",
+      "20260122_00",
+      "20260115_00",
+      "20260111_00"
+    ]
+  },
+  "deprecated": {
+    "toolkitId": "b891031b-1f9a-4f9a-a301-1495302585a5",
+    "getCurrentUserEndpoint": "https://{{subdomain}}.myshopify.com/admin/api/2026-04/shop.json",
+    "rawProxyInfoByAuthSchemes": [
+      {
+        "auth_method": "OAUTH2",
+        "proxy": {
+          "headers": {
+            "X-Shopify-Access-Token": "{{access_token}}"
+          }
+        }
+      },
+      {
+        "auth_method": "S2S_OAUTH2",
+        "proxy": {
+          "headers": {
+            "X-Shopify-Access-Token": "{{access_token}}"
+          }
+        }
+      },
+      {
+        "auth_method": "API_KEY",
+        "proxy": {
+          "headers": {
+            "X-Shopify-Access-Token": "{{generic_api_key}}"
+          }
+        }
+      },
+      {
+        "auth_method": "BEARER_TOKEN",
+        "proxy": {
+          "headers": {
+            "X-Shopify-Access-Token": "{{token}}"
+          }
+        }
+      }
+    ]
+  }
+}

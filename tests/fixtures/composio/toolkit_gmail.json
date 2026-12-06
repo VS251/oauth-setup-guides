@@ -1,0 +1,289 @@
+{
+  "name": "Gmail",
+  "slug": "gmail",
+  "type": "native",
+  "toolkit_type": "api",
+  "enabled": true,
+  "composio_managed_auth_schemes": [
+    "OAUTH2"
+  ],
+  "composio_managed_auth": [
+    {
+      "managed_app_id": "ma_PMdmLgAYuw_v",
+      "is_default": true,
+      "mode": "OAUTH2",
+      "scopes": {
+        "available": [
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/contacts.readonly",
+          "https://www.googleapis.com/auth/contacts.other.readonly",
+          "https://www.googleapis.com/auth/profile.language.read",
+          "https://www.googleapis.com/auth/user.addresses.read",
+          "https://www.googleapis.com/auth/user.birthday.read",
+          "https://www.googleapis.com/auth/user.emails.read",
+          "https://www.googleapis.com/auth/user.phonenumbers.read",
+          "https://www.googleapis.com/auth/profile.emails.read",
+          "https://mail.google.com/"
+        ]
+      }
+    }
+  ],
+  "auth_config_details": [
+    {
+      "name": "gmail_oauth",
+      "mode": "OAUTH2",
+      "required_scopes": [],
+      "fields": {
+        "auth_config_creation": {
+          "required": [
+            {
+              "name": "client_id",
+              "displayName": "Client id",
+              "type": "string",
+              "description": "Client id of the app",
+              "required": true,
+              "user_visible": true
+            },
+            {
+              "name": "client_secret",
+              "displayName": "Client secret",
+              "type": "string",
+              "description": "Client secret of the app",
+              "required": true,
+              "user_visible": true
+            }
+          ],
+          "optional": [
+            {
+              "name": "oauth_redirect_uri",
+              "displayName": "Redirect URI",
+              "type": "string",
+              "default": "https://backend.composio.dev/api/v1/auth-apps/add",
+              "description": "Add this Redirect URL to your app's OAuth allow list.",
+              "required": false,
+              "user_visible": true
+            },
+            {
+              "name": "scopes",
+              "displayName": "Scopes",
+              "type": "string",
+              "default": "https://www.googleapis.com/auth/userinfo.profile,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/contacts.readonly,https://www.googleapis.com/auth/contacts.other.readonly,https://www.googleapis.com/auth/profile.language.read,https://www.googleapis.com/auth/user.addresses.read,https://www.googleapis.com/auth/user.birthday.read,https://www.googleapis.com/auth/user.emails.read,https://www.googleapis.com/auth/user.phonenumbers.read,https://www.googleapis.com/auth/profile.emails.read,https://mail.google.com/",
+              "description": "Scopes to request from the user, comma separated",
+              "required": false,
+              "user_visible": true
+            }
+          ]
+        },
+        "connected_account_initiation": {
+          "required": [],
+          "optional": []
+        }
+      },
+      "deprecated_auth_provider_details": {
+        "token_url": "https://oauth2.googleapis.com/token",
+        "authorization_url": "https://accounts.google.com/o/oauth2/v2/auth"
+      },
+      "auth_hint_url": null,
+      "is_connection_revoke_supported": true,
+      "all_scopes": [
+        "https://mail.google.com/",
+        "https://www.googleapis.com/auth/contacts",
+        "https://www.googleapis.com/auth/contacts.other.readonly",
+        "https://www.googleapis.com/auth/contacts.readonly",
+        "https://www.googleapis.com/auth/directory.readonly",
+        "https://www.googleapis.com/auth/gmail.compose",
+        "https://www.googleapis.com/auth/gmail.insert",
+        "https://www.googleapis.com/auth/gmail.labels",
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/gmail.readonly",
+        "https://www.googleapis.com/auth/gmail.send",
+        "https://www.googleapis.com/auth/gmail.settings.basic",
+        "https://www.googleapis.com/auth/profile.agerange.read",
+        "https://www.googleapis.com/auth/profile.emails.read",
+        "https://www.googleapis.com/auth/profile.language.read",
+        "https://www.googleapis.com/auth/user.addresses.read",
+        "https://www.googleapis.com/auth/user.birthday.read",
+        "https://www.googleapis.com/auth/user.emails.read",
+        "https://www.googleapis.com/auth/user.gender.read",
+        "https://www.googleapis.com/auth/user.organization.read",
+        "https://www.googleapis.com/auth/user.phonenumbers.read",
+        "https://www.googleapis.com/auth/userinfo.email",
+        "https://www.googleapis.com/auth/userinfo.profile"
+      ]
+    },
+    {
+      "name": "gmail_service_account",
+      "mode": "S2S_OAUTH2",
+      "required_scopes": [],
+      "fields": {
+        "auth_config_creation": {
+          "required": [],
+          "optional": [
+            {
+              "name": "scopes",
+              "displayName": "Scopes",
+              "type": "string",
+              "default": "https://www.googleapis.com/auth/userinfo.email,https://mail.google.com/",
+              "description": "Scopes to request for the token, comma separated",
+              "required": false,
+              "user_visible": true
+            }
+          ]
+        },
+        "connected_account_initiation": {
+          "required": [
+            {
+              "name": "service_account_id",
+              "displayName": "Service Account Email",
+              "type": "string",
+              "description": "Google auto-generated service account email (ex. xyz@developer.gserviceaccount.com)",
+              "required": true,
+              "is_secret": false,
+              "user_visible": true
+            },
+            {
+              "name": "private_key",
+              "displayName": "Private Key (PEM)",
+              "type": "string",
+              "description": "The service account's PEM private key: the private_key value from its JSON key file, beginning with -----BEGIN PRIVATE KEY-----.",
+              "required": true,
+              "is_secret": true,
+              "user_visible": true
+            },
+            {
+              "name": "impersonated_identity",
+              "displayName": "Impersonated User Email",
+              "type": "string",
+              "description": "Email of the Google Workspace user whose Gmail to act as, e.g. jane@yourcompany.com. Your Workspace admin must first grant the service account domain-wide delegation.",
+              "required": true,
+              "is_secret": false,
+              "user_visible": true
+            }
+          ],
+          "optional": []
+        }
+      },
+      "auth_hint_url": null,
+      "is_connection_revoke_supported": false,
+      "all_scopes": [
+        "https://mail.google.com/",
+        "https://www.googleapis.com/auth/contacts",
+        "https://www.googleapis.com/auth/contacts.other.readonly",
+        "https://www.googleapis.com/auth/contacts.readonly",
+        "https://www.googleapis.com/auth/directory.readonly",
+        "https://www.googleapis.com/auth/gmail.compose",
+        "https://www.googleapis.com/auth/gmail.insert",
+        "https://www.googleapis.com/auth/gmail.labels",
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/gmail.readonly",
+        "https://www.googleapis.com/auth/gmail.send",
+        "https://www.googleapis.com/auth/gmail.settings.basic",
+        "https://www.googleapis.com/auth/profile.agerange.read",
+        "https://www.googleapis.com/auth/profile.emails.read",
+        "https://www.googleapis.com/auth/profile.language.read",
+        "https://www.googleapis.com/auth/user.addresses.read",
+        "https://www.googleapis.com/auth/user.birthday.read",
+        "https://www.googleapis.com/auth/user.emails.read",
+        "https://www.googleapis.com/auth/user.gender.read",
+        "https://www.googleapis.com/auth/user.organization.read",
+        "https://www.googleapis.com/auth/user.phonenumbers.read",
+        "https://www.googleapis.com/auth/userinfo.email",
+        "https://www.googleapis.com/auth/userinfo.profile",
+        "https://www.googleapis.com/auth/gmail.settings.sharing"
+      ]
+    }
+  ],
+  "auth_guide_url": null,
+  "docs_url": "https://developers.google.com/gmail/api/reference/rest",
+  "is_local_toolkit": false,
+  "base_url": "https://www.googleapis.com",
+  "get_current_user_endpoint": "https://www.googleapis.com/gmail/v1/users/me/profile",
+  "get_current_user_endpoint_method": "GET",
+  "meta": {
+    "created_at": "Fri May 03 2024",
+    "updated_at": "Sun Dec 06 2026",
+    "description": "Gmail is Google\u2019s email service, featuring spam protection, search functions, and seamless integration with other G Suite apps for productivity",
+    "logo": "https://logos.composio.dev/api/gmail",
+    "app_url": "https://mail.google.com",
+    "categories": [
+      {
+        "name": "Email",
+        "slug": "email"
+      }
+    ],
+    "triggers_count": 2,
+    "tools_count": 61,
+    "version": "20261125_00",
+    "available_versions": [
+      "20261125_00",
+      "20261120_00",
+      "20261118_00",
+      "20261116_00",
+      "20261105_00",
+      "20261103_00",
+      "20261101_00",
+      "20261029_00",
+      "20261023_00",
+      "20261018_00",
+      "20261015_00",
+      "20261010_00",
+      "20261009_00",
+      "20261008_00",
+      "20260915_00",
+      "20260911_00",
+      "20260903_00",
+      "20260902_00",
+      "20260828_00",
+      "20260826_00",
+      "20260817_00",
+      "20260815_00",
+      "20260721_00",
+      "20260702_01",
+      "20260702_00",
+      "20260701_01",
+      "20260701_00",
+      "20260626_00",
+      "20260624_00",
+      "20260623_00",
+      "20260615_00",
+      "20260613_00",
+      "20260612_00",
+      "20260515_00",
+      "20260506_01",
+      "20260506_00",
+      "20260430_00",
+      "20260429_00",
+      "20260427_00",
+      "20260424_00",
+      "20260422_01",
+      "20260422_00",
+      "20260420_00",
+      "20260417_00",
+      "20260414_00",
+      "20260413_01",
+      "20260413_00",
+      "20260410_00",
+      "20260408_00",
+      "20260407_00"
+    ]
+  },
+  "deprecated": {
+    "toolkitId": "a90e7d79-4f7a-4ff2-bd7d-19c78640b8f8",
+    "getCurrentUserEndpoint": "https://www.googleapis.com/gmail/v1/users/me/profile",
+    "rawProxyInfoByAuthSchemes": [
+      {
+        "auth_method": "OAUTH2",
+        "proxy": {}
+      },
+      {
+        "auth_method": "S2S_OAUTH2",
+        "proxy": {}
+      },
+      {
+        "auth_method": "BEARER_TOKEN",
+        "proxy": {}
+      }
+    ]
+  }
+}

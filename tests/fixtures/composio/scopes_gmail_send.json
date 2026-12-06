@@ -1,0 +1,51 @@
+{
+  "auth_scheme": "OAUTH2",
+  "toolkit_version": "20261125_00",
+  "grant_context": {},
+  "scopes": {
+    "least_privilege": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/profile.agerange.read"
+    ],
+    "fewest": [
+      "https://www.googleapis.com/auth/gmail.modify",
+      "https://www.googleapis.com/auth/profile.agerange.read"
+    ],
+    "conditional": [
+      {
+        "scope": "https://www.googleapis.com/auth/gmail.readonly",
+        "when": {
+          "param.from_email": [
+            "falsy"
+          ]
+        },
+        "for": [
+          "GMAIL_SEND_EMAIL"
+        ]
+      },
+      {
+        "scope": "https://www.googleapis.com/auth/gmail.readonly",
+        "when": {
+          "param.from_email": [
+            "truthy"
+          ]
+        },
+        "for": [
+          "GMAIL_SEND_EMAIL"
+        ]
+      },
+      {
+        "scope": "https://www.googleapis.com/auth/profile.agerange.read",
+        "when": {
+          "param.from_email": [
+            "falsy"
+          ]
+        },
+        "for": [
+          "GMAIL_SEND_EMAIL"
+        ]
+      }
+    ]
+  }
+}

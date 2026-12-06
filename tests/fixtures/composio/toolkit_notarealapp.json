@@ -1,0 +1,10 @@
+{
+  "error": {
+    "message": "Toolkit notarealapp123 not found",
+    "code": 401,
+    "slug": "Toolkit_ToolkitNotFound",
+    "status": 404,
+    "request_id": "<redacted>",
+    "suggested_fix": "Check if the toolkit exists."
+  }
+}
