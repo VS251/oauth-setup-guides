@@ -61,7 +61,7 @@ export function GenerateForm() {
           maxLength={100}
           required
           disabled={busy}
-          className="rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
+          className="rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
         />
         <input
           value={passcode}
@@ -70,12 +70,12 @@ export function GenerateForm() {
           type="password"
           required
           disabled={busy}
-          className="rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-zinc-900 focus:outline-none"
+          className="rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-brand focus:outline-none"
         />
         <button
           type="submit"
           disabled={busy}
-          className="rounded-md bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-60"
+          className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-ink disabled:opacity-60"
         >
           {busy ? "Researching…" : "Generate guide"}
         </button>

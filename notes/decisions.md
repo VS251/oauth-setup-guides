@@ -68,3 +68,14 @@ One entry per non-obvious decision. Format:
 - **Chose:** 2 HITL console attempts instead of 3; no per-visitor rate limit (passcode + global daily spend cap + 7-day cache + per-app lock cover abuse and cost for a reviewer-only link). Listed as a README limitation.
 - **Rejected:** keeping full scope (5.4h used at end of P3 budget; remaining plan ~5h vs 4.6h left).
 - **Traces to:** A18, A19
+
+## 2026-12-07: Guide layout = answer first, evidence one click away
+- **Chose (Varun):** one decision card (tier + "Why <tier>?" + recommendation + key facts as a label | sentence table), then irreversible choices, launch risks as "if → then" rows, setup as a numbered YOU/AGENT checklist with a step count, review lists in two columns, sticky section nav. Each claim's evidence moved from a line under it to a toggle at its right edge (quiet "source" for sourced; coloured chip for inferred/unknown). No content cut.
+- **Rejected:** collapsing sections or trimming text (Varun: everything is needed, only the arrangement was wrong); making the whole sentence the toggle (breaks selecting URLs to copy from setup steps).
+- **Traces to:** A3, A7, A8
+
+## 2026-12-07: Light theme with Composio accents; header shows the date only
+- **Chose (Varun):** Composio docs accents (#0007cd blue, #131211 ink, small uppercase mono labels), no logo or name. Recommendation panel light (faint blue glass), not black. Header keeps only "Generated <date>", small, top-right; model name and the "Verification:" line removed from the page (model stays in the JSON).
+- **Rejected:** dropping the date (sourced claims go stale; the Shopify IP-allowlist rule dates from Nov 2026); keeping "Verification: not yet run" in the header (Varun: noise).
+- **Consequence:** P5 shows verification through the claims themselves (labels raised to `tested` or corrected, with the date) instead of a header line.
+- **Traces to:** A3, A8

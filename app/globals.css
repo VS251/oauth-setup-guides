@@ -2,12 +2,16 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #131211;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  /* Accents borrowed from Composio's docs (deep blue, near-black) for familiarity; no logo or name. */
+  --color-brand: #0007cd;
+  --color-brand-soft: #4d6fff;
+  --color-ink: #131211;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

@@ -10,7 +10,6 @@ const render = (guide: Guide = validGuide()) =>
       guide={guide}
       issues={checkGuide(guide, "library").issues}
       generatedAt="2026-12-06"
-      model="claude-opus-5-5"
     />,
   );
 
@@ -117,11 +116,9 @@ describe("GuideView", () => {
     expect(html).toContain(`${counts.tested} tested`);
   });
 
-  // Protects: the page overclaiming verification that hasn't happened (P5 not run yet).
+  // Protects: the page overclaiming verification that hasn't happened.
   it("does not claim an audit it hasn't had", () => {
-    const html = render();
-    expect(html).not.toMatch(/audited/i);
-    expect(html).toMatch(/Verification: not yet run/);
+    expect(render()).not.toMatch(/audited|verified by/i);
   });
 
   // Protects: the repeated "decision-critical" text drowning the page; the dot carries it.
@@ -136,10 +133,75 @@ describe("GuideView", () => {
     expect(html).toContain("Step 2");
   });
 
-  it("says who made it and when", () => {
+  // Protects: sourced claims going stale unnoticed; the date stays visible but quiet (Varun, 2026-12-07).
+  it("shows when it was generated, quietly, without the model name", () => {
     const html = render();
-    expect(html).toContain("claude-opus-5-5");
-    expect(html).toContain("2026-12-06");
+    expect(html).toMatch(/data-generated="2026-12-06"[^>]*>Generated 2026-12-06</);
+    expect(html).not.toContain("claude-opus-5-5");
+    expect(html).not.toMatch(/Verification:/);
+  });
+
+  // Protects: the recommendation panel reverting to a heavy dark block (Varun, 2026-12-07).
+  it("keeps the recommendation panel light", () => {
+    const html = render();
+    const panel = html.slice(html.lastIndexOf("<div", html.indexOf(">Recommendation<")), html.indexOf(">Recommendation<"));
+    expect(panel).not.toMatch(/bg-ink|bg-zinc-9|bg-black/);
+  });
+});
+
+describe("GuideView layout (scannable, nothing cut)", () => {
+  // Protects: the reader having to hunt for the answer; tier, recommendation and key facts sit together first.
+  it("puts the recommendation and key facts at the top of the decision card, in a fixed order", () => {
+    const html = render();
+    const rec = html.indexOf("Pick distribution first");
+    const facts = ["needOwnApp", "approvalWait", "effort", "customerGate", "recurringObligation"].map((f) =>
+      html.indexOf(`data-fact="${f}"`),
+    );
+    facts.forEach((i) => expect(i).toBeGreaterThan(-1));
+    expect(rec).toBeLessThan(facts[0]);
+    expect([...facts].sort((a, b) => a - b)).toEqual(facts);
+  });
+
+  // Protects: irreversible choices getting lost below launch risks or setup.
+  it("shows irreversible choices before launch risks and before setup", () => {
+    const html = render();
+    const irr = html.indexOf('id="irreversible"');
+    expect(irr).toBeGreaterThan(html.indexOf('data-fact="recurringObligation"'));
+    expect(irr).toBeLessThan(html.indexOf('data-risk="0"'));
+    expect(irr).toBeLessThan(html.indexOf('id="setup"'));
+  });
+
+  // Protects: launch risks read as "if X, then Y", one row each.
+  it("renders each launch risk as a trigger → consequence row", () => {
+    const g = validGuide();
+    const html = render(g);
+    expect(count(html, "data-risk=")).toBe(g.decision.launchRisks.length);
+    expect(html).toContain("Only if you request customer data");
+  });
+
+  // Protects: the reader not knowing up front how much of setup is theirs.
+  it("summarises the setup steps: total, yours, agent's", () => {
+    const html = render();
+    expect(html).toMatch(/2 steps: 1 yours, 1 an agent can do/);
+  });
+
+  // Protects: long pages with no way to jump between phases.
+  it("has a section nav to decide, set up and review", () => {
+    const html = render();
+    for (const id of ["decide", "setup", "waiting"]) expect(html).toContain(`href="#${id}"`);
+  });
+
+  // Protects: tidying the evidence away so far that it is lost: every sourced claim keeps its quote one click away.
+  it("every sourced claim keeps an evidence toggle", () => {
+    const g = validGuide();
+    expect(count(render(g), "data-evidence")).toBe(claimCounts(g).sourced);
+  });
+
+  // Protects: the tier explanation being disconnected from the tier.
+  it("offers 'Why <tier>?' next to the tier badge", () => {
+    const html = render();
+    expect(html).toContain("Why Hard?");
+    expect(html.indexOf("Why Hard?")).toBeLessThan(html.indexOf('data-fact="needOwnApp"'));
   });
 });
 

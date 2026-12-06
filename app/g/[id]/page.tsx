@@ -15,7 +15,7 @@ async function LiveGuide({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       <div className="mx-auto w-full max-w-3xl px-6 pt-4">
-        <p className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
+        <p className="rounded-lg border border-brand/20 bg-brand/5 p-3 text-sm text-ink">
           Live guide, researched by an agent on request for “{record.input}”. Not reviewed by a person and not in the
           library. Took {Math.round(result.ms / 1000)}s
           {result.attempts > 1 ? " and one repair pass" : ""}.
@@ -25,7 +25,6 @@ async function LiveGuide({ params }: { params: Promise<{ id: string }> }) {
         guide={result.guide!}
         issues={result.issues}
         generatedAt={new Date(record.createdAt).toISOString().slice(0, 10)}
-        model="claude-opus-5-5"
       />
     </>
   );
@@ -35,7 +34,7 @@ export default function LiveGuidePage({ params }: PageProps<"/g/[id]">) {
   return (
     <main>
       <nav className="mx-auto w-full max-w-3xl px-6 pt-6 text-sm">
-        <Link href="/" className="text-zinc-500 hover:text-zinc-900">← All guides</Link>
+        <Link href="/" className="text-zinc-500 hover:text-brand">← All guides</Link>
       </nav>
       <Suspense fallback={<p className="mx-auto max-w-3xl px-6 py-10 text-zinc-500">Loading guide…</p>}>
         <LiveGuide params={params} />

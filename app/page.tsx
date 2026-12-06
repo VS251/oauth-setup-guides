@@ -25,7 +25,7 @@ export default function Home() {
       </header>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Any other app</h2>
+        <h2 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">Any other app</h2>
         <p className="text-sm text-zinc-600">
           An agent checks Composio, researches the provider&apos;s docs and writes a guide to the same quality bar. Guides
           for apps in the library open straight away.
@@ -34,7 +34,7 @@ export default function Home() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Library</h2>
+        <h2 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">Library</h2>
         <ul className="divide-y divide-zinc-200 rounded-lg border border-zinc-200">
           {guides.map((g) => (
             <li key={g.slug}>

@@ -21,9 +21,9 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
   return (
     <main>
       <nav className="mx-auto w-full max-w-3xl px-6 pt-6 text-sm">
-        <Link href="/" className="text-zinc-500 hover:text-zinc-900">← All guides</Link>
+        <Link href="/" className="text-zinc-500 hover:text-brand">← All guides</Link>
       </nav>
-      <GuideView guide={entry.guide} issues={entry.issues} generatedAt={entry.generatedAt} model={entry.model} />
+      <GuideView guide={entry.guide} issues={entry.issues} generatedAt={entry.generatedAt} />
     </main>
   );
 }
