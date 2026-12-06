@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { loadLibrary } from "@/lib/library";
 import { pathTiers } from "@/components/GuideView";
+import { GenerateForm } from "@/components/GenerateForm";
 
 const TIER_STYLE: Record<string, string> = {
   gated: "bg-rose-100 text-rose-900",
@@ -22,6 +23,15 @@ export default function Home() {
           unknown.
         </p>
       </header>
+
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Any other app</h2>
+        <p className="text-sm text-zinc-600">
+          An agent checks Composio, researches the provider&apos;s docs and writes a guide to the same quality bar. Guides
+          for apps in the library open straight away.
+        </p>
+        <GenerateForm />
+      </section>
 
       <section className="space-y-3">
         <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">Library</h2>
