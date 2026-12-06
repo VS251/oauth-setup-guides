@@ -63,3 +63,8 @@ One entry per non-obvious decision. Format:
 - **Chose (Varun):** decide → set up → wait. The A → C → B ranking is about importance and is carried by the decision card at the top; below it, readers follow time order.
 - **Rejected:** page order = importance ranking (a developer sets up before waiting; the review section read out of sequence).
 - **Traces to:** A3, A7, J7
+
+## 2026-12-06: Scope cuts to hold the 10h cap
+- **Chose:** 2 HITL console attempts instead of 3; no per-visitor rate limit (passcode + global daily spend cap + 7-day cache + per-app lock cover abuse and cost for a reviewer-only link). Listed as a README limitation.
+- **Rejected:** keeping full scope (5.4h used at end of P3 budget; remaining plan ~5h vs 4.6h left).
+- **Traces to:** A18, A19
