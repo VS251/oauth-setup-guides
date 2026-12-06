@@ -54,3 +54,12 @@ One entry per non-obvious decision. Format:
 - **Chose:** keep one call (web tools + JSON schema), confirmed live. Guide schema uses "" for none and `$defs` reuse to fit structured-output limits (see sources.md, Claude API spike).
 - **Rejected:** two calls (research, then format): not needed; two schemas (nullable internal + API copy): drift.
 - **Traces to:** A10, J9
+
+## 2026-12-06: Storage: Upstash Redis, not Vercel KV
+- **Revised:** Vercel KV is retired (stores moved to Upstash Redis, Dec 2024, per Varun). Live guides + cache + rate-limit/spend counters go in Upstash Redis via Vercel Marketplace. Exact setup verified in 2c-ii.
+- **Traces to:** A2, A10
+
+## 2026-12-06: Page order = journey, not importance
+- **Chose (Varun):** decide → set up → wait. The A → C → B ranking is about importance and is carried by the decision card at the top; below it, readers follow time order.
+- **Rejected:** page order = importance ranking (a developer sets up before waiting; the review section read out of sequence).
+- **Traces to:** A3, A7, J7

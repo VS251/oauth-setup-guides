@@ -1,0 +1,468 @@
+{
+  "generatedAt": "2026-12-06",
+  "model": "claude-opus-5-5",
+  "run": {
+    "meetsBar": true,
+    "attempts": 1,
+    "apiCalls": 1,
+    "usage": {
+      "inputTokens": 236323,
+      "outputTokens": 9461,
+      "webSearches": 5,
+      "webFetches": 8
+    },
+    "costUsd": 1.184512,
+    "ms": 112061,
+    "issues": []
+  },
+  "facts": {
+    "input": "Shopify",
+    "slug": "shopify",
+    "found": true,
+    "fetchedAt": "2026-12-06T15:51:21.057Z",
+    "sources": [
+      "https://backend.composio.dev/api/v3.1/toolkits/shopify"
+    ],
+    "errors": [],
+    "name": "Shopify",
+    "managedOAuth": false,
+    "authSchemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "defaultScopes": [
+      "read_products",
+      "write_products",
+      "read_orders",
+      "write_orders",
+      "read_customers",
+      "write_customers",
+      "read_inventory",
+      "write_inventory",
+      "read_fulfillments",
+      "write_fulfillments",
+      "read_assigned_fulfillment_orders",
+      "write_assigned_fulfillment_orders",
+      "read_content",
+      "write_content",
+      "read_themes",
+      "write_themes",
+      "read_locations",
+      "read_shipping",
+      "write_shipping",
+      "read_gift_cards",
+      "write_gift_cards",
+      "read_script_tags",
+      "write_script_tags",
+      "read_marketing_events",
+      "write_marketing_events",
+      "read_price_rules",
+      "write_price_rules",
+      "read_discounts",
+      "write_discounts",
+      "read_draft_orders",
+      "write_draft_orders",
+      "read_metaobjects",
+      "write_metaobjects",
+      "read_webhooks",
+      "write_webhooks",
+      "read_publications"
+    ]
+  },
+  "guide": {
+    "app": {
+      "name": "Shopify",
+      "slug": "shopify",
+      "website": "https://www.shopify.com"
+    },
+    "decision": {
+      "needOwnApp": {
+        "text": "Yes. Composio has no managed Shopify app, so every developer has to create their own app in Shopify's Dev Dashboard and enter its client ID and secret in a Composio auth config.",
+        "label": "sourced",
+        "source": "https://backend.composio.dev/api/v3.1/toolkits/shopify",
+        "quote": "composio_managed_auth_schemes: []",
+        "verifiedOn": "2026-12-06",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "headline": {
+        "name": "Composio default scopes (products, orders, customers, fulfillment, content, themes, discounts, webhooks and more)",
+        "scopes": [
+          "read_products",
+          "write_products",
+          "read_orders",
+          "write_orders",
+          "read_customers",
+          "write_customers",
+          "read_inventory",
+          "write_inventory",
+          "read_fulfillments",
+          "write_fulfillments",
+          "read_assigned_fulfillment_orders",
+          "write_assigned_fulfillment_orders",
+          "read_content",
+          "write_content",
+          "read_themes",
+          "write_themes",
+          "read_locations",
+          "read_shipping",
+          "write_shipping",
+          "read_gift_cards",
+          "write_gift_cards",
+          "read_script_tags",
+          "write_script_tags",
+          "read_marketing_events",
+          "write_marketing_events",
+          "read_price_rules",
+          "write_price_rules",
+          "read_discounts",
+          "write_discounts",
+          "read_draft_orders",
+          "write_draft_orders",
+          "read_metaobjects",
+          "write_metaobjects",
+          "read_webhooks",
+          "write_webhooks",
+          "read_publications"
+        ],
+        "questions": {
+          "gated": {
+            "answer": "no",
+            "claim": {
+              "text": "No partner program or paid plan is needed to reach the API. A custom-distribution app needs no Shopify approval. Only public App Store listing adds a one-time registration fee.",
+              "label": "inferred",
+              "source": "https://shopify.dev/docs/apps/launch/distribution",
+              "quote": "",
+              "verifiedOn": "2026-12-06",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          },
+          "dataReview": {
+            "answer": "yes",
+            "claim": {
+              "text": "Orders, customers, draft orders and fulfillment count as protected customer data. A public app has to request access to them, and Shopify reviews whether you need the data before granting it.",
+              "label": "sourced",
+              "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+              "quote": "Shopify will approve your app to use protected customer data if the requested data is the minimum amount required by your app to provide the merchant with the app functionality.",
+              "verifiedOn": "2026-12-06",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          },
+          "identityCheck": {
+            "answer": "yes",
+            "claim": {
+              "text": "A public app needs an App Store listing and has to pass Shopify's app review before merchants outside development stores can install it.",
+              "label": "sourced",
+              "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+              "quote": "If you selected Public distribution, then you can start creating your Shopify App Store listing, and submit your app for review when it's ready.",
+              "verifiedOn": "2026-12-06",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          }
+        },
+        "tier": "hard"
+      },
+      "otherBundles": [
+        {
+          "name": "Catalog-only (products, inventory, content, themes, locations, no orders, customers or fulfillment)",
+          "scopes": [
+            "read_products",
+            "write_products",
+            "read_inventory",
+            "write_inventory",
+            "read_content",
+            "write_content",
+            "read_themes",
+            "read_locations",
+            "read_publications",
+            "read_metaobjects",
+            "write_metaobjects"
+          ],
+          "questions": {
+            "gated": {
+              "answer": "no",
+              "claim": {
+                "text": "No paid plan or partner program is needed for API access. Custom distribution needs no approval at all.",
+                "label": "inferred",
+                "source": "https://shopify.dev/docs/apps/launch/distribution",
+                "quote": "",
+                "verifiedOn": "2026-12-06",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            },
+            "dataReview": {
+              "answer": "no",
+              "claim": {
+                "text": "Data that doesn't refer to a single customer, such as products, is outside protected customer data, so there's no data-access request (Level 0).",
+                "label": "sourced",
+                "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+                "quote": "Types and resources that don't refer to a single customer, such as the product query, aren't included.",
+                "verifiedOn": "2026-12-06",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            },
+            "identityCheck": {
+              "answer": "yes",
+              "claim": {
+                "text": "Public distribution still requires App Store listing and review, even without customer data.",
+                "label": "sourced",
+                "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+                "quote": "If you selected Public distribution, then you can start creating your Shopify App Store listing, and submit your app for review when it's ready.",
+                "verifiedOn": "2026-12-06",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            }
+          },
+          "tier": "moderate"
+        }
+      ],
+      "effort": {
+        "text": "About 2\u20134 hours to create the app, set the redirect URL and scopes, and wire up Composio. Allow another day or more for the App Store listing, privacy policy and data-protection details if you go public.",
+        "label": "inferred",
+        "source": "",
+        "quote": "",
+        "verifiedOn": "2026-12-06",
+        "decisionCritical": false,
+        "resolveBy": ""
+      },
+      "approvalWait": {
+        "text": "Shopify's docs give no review time for public apps. Custom distribution has no wait because no approval is needed. Community threads report public reviews taking more than 2 weeks.",
+        "label": "unknown",
+        "source": "https://shopify.dev/docs/apps/launch/distribution",
+        "quote": "",
+        "verifiedOn": "2026-12-06",
+        "decisionCritical": true,
+        "resolveBy": "Check the review-status messages in the Dev Dashboard after you submit, or ask Shopify Partner Support for current review times."
+      },
+      "customerGate": {
+        "value": "per_org_install",
+        "claim": {
+          "text": "Each merchant has to install your app on their own store, either from the App Store (public) or through a custom install link that only works for one store or one Plus organization.",
+          "label": "inferred",
+          "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+          "quote": "",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      },
+      "recurringObligation": {
+        "text": "There's no fixed annual assessment. Shopify may pick apps that hold customer names, emails, phones or addresses for an ad-hoc data protection review at any time, especially apps with many installs.",
+        "label": "sourced",
+        "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+        "quote": "If we select your app for a data protection review, then we'll contact you with instructions on how to proceed.",
+        "verifiedOn": "2026-12-06",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "irreversibleChoices": [
+        {
+          "text": "Public vs custom distribution is a one-way choice. Custom apps can't be listed or installed beyond one store or one Plus organization, and public apps need review.",
+          "label": "sourced",
+          "source": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "You can't change the distribution method after you select it.",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": true,
+          "resolveBy": ""
+        },
+        {
+          "text": "Shopify's docs say to pick distribution on the production app if you keep separate dev and prod apps, so create a separate dev app before you commit the production one.",
+          "label": "sourced",
+          "source": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "If you have separate apps for development and production, then select the distribution method on the production app.",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      ],
+      "launchRisks": [
+        {
+          "trigger": "Only if you choose custom distribution for stores outside your organization",
+          "claim": {
+            "text": "Since Nov 20, 2026, a custom app needs an IP allowlist before it can be installed on outside stores. You would have to allowlist Composio's outbound IPs, which aren't documented here.",
+            "label": "sourced",
+            "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+            "quote": "Starting November 20, 2026, a custom app needs an IP allowlist before you can install it on a store outside your organization.",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if you keep orders, customers, draft orders or fulfillment scopes and skip the protected data request",
+          "claim": {
+            "text": "Without approved protected-data access, those queries return null with a 'not approved' error even though the scope was granted.",
+            "label": "sourced",
+            "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+            "quote": "Shopify returns this error when your app has the required API scope but doesn't have protected customer data access.",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if you request more customer fields or scopes than your features use",
+          "claim": {
+            "text": "Shopify approves only the minimum data needed. Composio's broad default scope list may be cut back, leaving fields redacted.",
+            "label": "inferred",
+            "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+            "quote": "",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if you keep write_themes or write_script_tags in a public app",
+          "claim": {
+            "text": "Theme-editing and script tag scopes may draw extra scrutiny or need an exemption during App Store review. I couldn't confirm this in the docs.",
+            "label": "unknown",
+            "source": "",
+            "quote": "",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": false,
+            "resolveBy": "Check the App Store requirements checklist (shopify.dev/docs/apps/launch/app-requirements-checklist) for write_themes rules."
+          }
+        }
+      ],
+      "recommendation": "Trim Composio's scopes to what you use. For one merchant or one Plus org, use custom distribution plus an IP allowlist. Otherwise pick public, file the protected-data request, and submit early because review time is unknown. Test on dev stores while you wait."
+    },
+    "waiting": {
+      "prepare": [
+        {
+          "text": "In the Dev Dashboard under Access requests, fill in reasons for customer data and for each field (name, email, phone, address), then complete the Data protection details before you submit.",
+          "label": "sourced",
+          "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+          "quote": "Complete your Data protection details, making sure that your app meets the protected customer data requirements.",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": false,
+          "resolveBy": ""
+        },
+        {
+          "text": "Public distribution requires App Store registration with a one-time fee, so register and pay before you submit.",
+          "label": "sourced",
+          "source": "https://shopify.dev/docs/apps/launch/distribution",
+          "quote": "Public distribution also requires registering for the Shopify App Store, which has a one-time fee.",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "rejectionReasons": [
+        {
+          "text": "Requesting protected customer data or fields beyond what your app's features need is a likely reason for partial or denied access.",
+          "label": "inferred",
+          "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+          "quote": "",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "whileWaiting": [
+        {
+          "text": "After you save the protected-data request (step 6), you can use customer data on development stores without review, so build and test the full Composio flow there.",
+          "label": "sourced",
+          "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+          "quote": "If your app is for testing or installed only on a development store, you can access customer data in development after Step 6.",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "ifRejected": [
+        {
+          "text": "If data access is denied, handle redacted or null fields, narrow the scopes and fields you request, update your reasons, and resubmit. Status updates arrive by email and in the Dev Dashboard.",
+          "label": "inferred",
+          "source": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+          "quote": "",
+          "verifiedOn": "2026-12-06",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ]
+    },
+    "setup": {
+      "providerDocsUrl": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+      "items": [
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "Add Composio's callback https://backend.composio.dev/api/v1/auth-apps/add to your app's allowed redirect URLs in the Dev Dashboard app version.",
+            "label": "sourced",
+            "source": "https://backend.composio.dev/api/v3.1/toolkits/shopify",
+            "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Requires logging in to the Shopify Dev Dashboard."
+        },
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "Create a Composio Shopify auth config with OAUTH2, paste the client ID and secret, and replace the default scopes with the trimmed set your app actually needs.",
+            "label": "inferred",
+            "source": "https://backend.composio.dev/api/v3.1/toolkits/shopify",
+            "quote": "",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "agent",
+          "takeoverReason": ""
+        },
+        {
+          "kind": "console",
+          "claim": {
+            "text": "Set the same scopes on the Dev Dashboard app version and release it. If the scopes there don't match the auth config, installs may prompt for different access or fail.",
+            "label": "inferred",
+            "source": "",
+            "quote": "",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Requires logging in to the Dev Dashboard."
+        },
+        {
+          "kind": "trap",
+          "claim": {
+            "text": "The Distribution card only appears for apps in a Partner organization. An app created in a store's own organization can only be installed there, so create the app under a Partner org.",
+            "label": "sourced",
+            "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+            "quote": "The Distribution card appears only for apps that belong to a Partner organization.",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": true,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Account and organization choice requires login and is hard to undo."
+        },
+        {
+          "kind": "trap",
+          "claim": {
+            "text": "Selecting the distribution method is a permanent confirmation in the console. Don't click it until you've decided between public and custom.",
+            "label": "sourced",
+            "source": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+            "quote": "You can't change the method after you select it, so review the capabilities and requirements before continuing.",
+            "verifiedOn": "2026-12-06",
+            "decisionCritical": true,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Irreversible submission."
+        }
+      ]
+    }
+  }
+}
