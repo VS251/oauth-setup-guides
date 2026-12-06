@@ -85,3 +85,9 @@ One entry per non-obvious decision. Format:
 - **Chose:** RESERVE_USD 1.50 → 2.50 (HubSpot cost $1.73, above the old reservation). Recommended DAILY_CAP_USD=5 in Vercel (2 live runs/day) plus an Anthropic Console spend limit as the hard backstop.
 - **Rejected:** running all 3 apps (~$3.50 for little new signal).
 - **Traces to:** A10, A19
+
+## 2026-12-07: P4 split; HITL cut to the Shopify redirect test
+- **Chose (Varun):** prompt v2 in two commits: v2a prompt-only (customer gate definition, recommendation names its unknowns, fetch resolveBy URLs, quotes must state the claim, no first person / step numbers / repeats, web_fetch 10) and v2b paths + fork table. Keep one HITL attempt: the Shopify redirect URI test (settles a real open question; ~15 min).
+- **Chose:** style rules checked in code as warnings, not errors. An error triggers the repair pass, which re-sends ~350K input tokens (~$1.40); a warning is shown on the page for free. On Shopify v1 the checks flag exactly the two spots the human review found.
+- **Rejected:** GitHub second-account HITL test (time: 6.65h of 10h used at end of P3).
+- **Traces to:** A9, A12, A19

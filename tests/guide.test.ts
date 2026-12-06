@@ -23,6 +23,54 @@ describe("deriveTier: ordered questions, first yes wins", () => {
   });
 });
 
+describe("checkGuide: style warnings (warnings, so they never trigger a paid repair pass)", () => {
+  const warn = (r: ReturnType<typeof checkGuide>, code: string) =>
+    r.issues.filter((i) => i.code === code && i.severity === "warning");
+
+  // Protects: the agent narrating ("I couldn't confirm") instead of stating evidence (Shopify v1).
+  it.each(["I couldn't confirm this in the docs.", "We recommend public distribution.", "Check our notes first."])(
+    "first person %j → FIRST_PERSON warning",
+    (text) => {
+      const g = validGuide();
+      g.waiting.prepare[0] = { ...g.waiting.prepare[0], text };
+      const r = checkGuide(g, "agent");
+      expect(warn(r, "FIRST_PERSON")).toHaveLength(1);
+      expect(warn(r, "FIRST_PERSON")[0].path).toBe("waiting.prepare.0");
+    },
+  );
+
+  it.each(["Your users in the US connect normally.", "Ask the store owner; it's theirs to approve.", "Use the API, not a CSV import."])(
+    "no false positive on %j",
+    (text) => {
+      const g = validGuide();
+      g.waiting.prepare[0] = { ...g.waiting.prepare[0], text };
+      expect(warn(checkGuide(g, "agent"), "FIRST_PERSON")).toHaveLength(0);
+    },
+  );
+
+  // Protects: "after step 6" pointing at a number the page doesn't use (Shopify v1).
+  it.each(["After you save the request (step 6), test on dev stores.", "Repeat Step 2 for production."])(
+    "step number %j → STEP_REFERENCE warning",
+    (text) => {
+      const g = validGuide();
+      g.waiting.whileWaiting[0] = { ...g.waiting.whileWaiting[0], text };
+      expect(warn(checkGuide(g, "agent"), "STEP_REFERENCE")).toHaveLength(1);
+    },
+  );
+
+  it("no false positive on 2-step verification", () => {
+    const g = validGuide();
+    g.waiting.whileWaiting[0] = { ...g.waiting.whileWaiting[0], text: "Turn on 2-step verification for the developer account." };
+    expect(warn(checkGuide(g, "agent"), "STEP_REFERENCE")).toHaveLength(0);
+  });
+
+  it("style warnings alone still meet the bar", () => {
+    const g = validGuide();
+    g.waiting.prepare[0] = { ...g.waiting.prepare[0], text: "I couldn't confirm this (see step 6)." };
+    expect(checkGuide(g, "agent").issues.every((i) => i.severity === "warning")).toBe(true);
+  });
+});
+
 describe("checkGuide", () => {
   it("a guide meeting the bar has no issues", () => {
     const r = checkGuide(validGuide(), "agent");

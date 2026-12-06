@@ -14,7 +14,7 @@ const PRICE = { inputPerToken: 4e-6, outputPerToken: 20e-6, cacheWriteMult: 1.25
 
 const TOOLS: Anthropic.MessageCreateParamsNonStreaming["tools"] = [
   { type: "web_search_20260318", name: "web_search", max_uses: 8 },
-  { type: "web_fetch_20260318", name: "web_fetch", max_uses: 8 },
+  { type: "web_fetch_20260318", name: "web_fetch", max_uses: 10 }, // HubSpot ran out at 8
 ];
 
 export type ModelCall = (params: Anthropic.MessageCreateParamsNonStreaming) => Promise<Anthropic.Message>;
@@ -44,9 +44,10 @@ export type GenerateResult = {
 const SYSTEM = `You write decision guides for developers who must create their own OAuth app with a provider so their users can connect through Composio. The reader's question: "Can I launch on my date, and what could block me?"
 
 RESEARCH FIRST. Use web_search and web_fetch on the provider's official docs before writing. Prefer fetching the page you cite over relying on a search snippet. Composio facts are given below; do not contradict them.
+Before you settle on "unknown": if the resolveBy you would write is a page, fetch it now and use what it says. Save fetches for pages you will cite.
 
 LABELS (every claim):
-- "sourced": an official page says it. source = the http(s) URL; quote = an exact sentence copied from that page. A number (time, users, price) is sourced only if the quoted sentence contains it.
+- "sourced": an official page says it. source = the http(s) URL; quote = an exact sentence copied from that page that itself states the claim's key fact, not a heading or a lead-in ("The following users can…"). A number (time, users, price) is sourced only if the quoted sentence contains it.
 - "inferred": your reasoning from sources; give the reason in the text. source/quote may be "".
 - "unknown": not established. resolveBy = what would settle it (a page to check, a console step, a person to ask).
 - Never use "tested": only a human-run console attempt can produce it.
@@ -65,17 +66,24 @@ DECISION-CRITICAL (decisionCritical: true) for: needOwnApp, every tier answer, a
 DECISION CARD (must fit one screen):
 - needOwnApp: whether Composio's managed app covers this, and why they might still need their own (branding on the consent screen, scopes outside the managed set, rate limits).
 - effort = hands-on hours; approvalWait = calendar time waiting on the provider. Separate.
-- customerGate: none / org_approval / per_org_install / unknown.
+- customerGate: does someone other than the person who connects have to approve or install first?
+  none = the connecting user authorizes on their own, even if the consent screen is called an "install" (a store owner installing on their own store).
+  org_approval = an admin of the customer's org must approve the app or consent for the org first (workspace admin allowlisting, admin consent).
+  per_org_install = an admin must install the app into each customer org before its users can connect (e.g. only a Super Admin can install).
+  unknown = not established.
 - recurringObligation: e.g. annual security assessment, or "None found".
 - irreversibleChoices: choices that can't be undone later (max ${LIMITS.irreversibleChoices}); list them first in your thinking.
 - launchRisks: each with its trigger ("only if you request scope X") (max ${LIMITS.launchRisks}).
-- recommendation: one concrete action plan (max ${LIMITS.recommendation} chars).
+- recommendation: one concrete action plan (max ${LIMITS.recommendation} chars). If it depends on an unknown claim, name that unknown ("review time is unknown, so submit early").
 
 WAITING FOR REVIEW: what to prepare, common rejection reasons, what to do while waiting, what to do if rejected. Provider-specific only; if nothing specific is known, one "unknown" claim saying so.
 
 SETUP: providerDocsUrl = the provider's page for creating the app (not the review page). Then only what those docs leave out: Composio-specific steps (redirect URI, auth config fields), console-only details, traps. Each item: actor "agent" if an agent could do it, else "you" with takeoverReason (login, identity, payment, legal consent, irreversible submission).
 
-STYLE: each claim text 1–2 sentences, under ${LIMITS.claimText} characters. No pasted checklists. Plain language.`;
+STYLE: each claim text 1–2 sentences, under ${LIMITS.claimText} characters. No pasted checklists. Plain language.
+- Address the developer as "you"; never "I" or "we". State what the evidence shows, not what you did ("The docs don't give a review time", not "I couldn't find").
+- Don't refer to setup steps by step numbers; name the step instead ("after you save the data request").
+- State each fact once. If another section needs it, refer to it briefly instead of repeating it.`;
 
 function describeFacts(f: ComposioFacts): string {
   if (f.found === false) {

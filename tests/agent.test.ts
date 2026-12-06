@@ -91,6 +91,18 @@ describe("buildPrompt", () => {
       expect(system).toMatch(must);
     }
   });
+
+  // Protects: prompt v2 fixes (Shopify + HubSpot reviews) being dropped in a later edit.
+  it("system prompt carries the v2 rules", () => {
+    const { system } = buildPrompt("Shopify", facts(), "2026-12-06");
+    expect(system).toMatch(/someone other than the (person|user) (who )?connect/i); // customer gate definition
+    expect(system).toMatch(/Super Admin/); // the HubSpot case as an org-level example
+    expect(system).toMatch(/recommendation[^\n]*unknown/i); // names the unknowns it depends on
+    expect(system).toMatch(/fetch[^\n]*resolveBy|resolveBy[^\n]*fetch/i); // fetch before settling on unknown
+    expect(system).toMatch(/never "I" or "we"/i);
+    expect(system).toMatch(/step numbers?/i);
+    expect(system).toMatch(/lead-in/i); // quote must state the claim itself
+  });
 });
 
 describe("generateGuide", () => {
@@ -111,6 +123,8 @@ describe("generateGuide", () => {
     expect(req.output_config?.effort).toBe("medium");
     expect(req.output_config?.format?.type).toBe("json_schema");
     expect(req.tools?.map((t) => (t as { type: string }).type)).toEqual(["web_search_20260318", "web_fetch_20260318"]);
+    // HubSpot used all 8 fetches and fell back to a search snippet; v2 allows 10.
+    expect(req.tools?.map((t) => (t as { max_uses?: number }).max_uses)).toEqual([8, 10]);
   });
 
   // Protects: the facts handed to the prompt are the ones returned (and shown with the guide).

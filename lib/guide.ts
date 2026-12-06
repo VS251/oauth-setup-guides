@@ -186,7 +186,16 @@ function checkClaim({ path, claim, mustBeDC }: ClaimAt, origin: Origin, issues: 
   if (!isIsoDate(claim.verifiedOn)) err("DATE_INVALID", `verifiedOn must be YYYY-MM-DD, got "${claim.verifiedOn}".`);
   if (mustBeDC && !claim.decisionCritical) err("DC_REQUIRED", "This field changes the decision; flag it decision-critical.");
   if (claim.text.length > LIMITS.claimText) err("TOO_LONG", `Claim text over ${LIMITS.claimText} characters.`);
+
+  // Style: warnings, not errors, so they never trigger a paid repair pass; they show on the page instead.
+  const warn = (code: string, message: string) => issues.push({ severity: "warning", code, path, message });
+  if (FIRST_PERSON.test(claim.text)) warn("FIRST_PERSON", "Written in first person; state the evidence instead.");
+  if (STEP_REFERENCE.test(claim.text)) warn("STEP_REFERENCE", "Refers to a step by number, which may not match this page.");
 }
+
+// Case-sensitive on purpose: "US" (the country) must not match "us".
+const FIRST_PERSON = /\b(I|[Ww]e|[Oo]ur|[Uu]s)\b/;
+const STEP_REFERENCE = /\bstep\s+\d+\b/i;
 
 export function checkGuide(input: unknown, origin: Origin): { guide: Guide | null; issues: Issue[] } {
   const parsed = GuideSchema.safeParse(input);
