@@ -79,3 +79,9 @@ One entry per non-obvious decision. Format:
 - **Rejected:** dropping the date (sourced claims go stale; the Shopify IP-allowlist rule dates from Nov 2026); keeping "Verification: not yet run" in the header (Varun: noise).
 - **Consequence:** P5 shows verification through the claims themselves (labels raised to `tested` or corrected, with the date) instead of a header line.
 - **Traces to:** A3, A8
+
+## 2026-12-07: Unfamiliar-app test cut to 1 app; reservation raised to $2.50
+- **Chose (Varun):** stop after HubSpot. $20 credits, $3.13 spent; P4 needs ~5 runs (~$9) and reviewers need headroom. P4's library runs use the same agent, so they add the data points Zoom/Xero would have.
+- **Chose:** RESERVE_USD 1.50 → 2.50 (HubSpot cost $1.73, above the old reservation). Recommended DAILY_CAP_USD=5 in Vercel (2 live runs/day) plus an Anthropic Console spend limit as the hard backstop.
+- **Rejected:** running all 3 apps (~$3.50 for little new signal).
+- **Traces to:** A10, A19

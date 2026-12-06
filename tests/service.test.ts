@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { requestGuide, type ServiceDeps } from "../lib/service";
+import { requestGuide, RESERVE_USD, type ServiceDeps } from "../lib/service";
 import { memoryStore } from "../lib/store";
 import type { GenerateResult } from "../lib/agent";
 import { validGuide } from "./fixtures/validGuide";
@@ -145,6 +145,19 @@ describe("requestGuide: spend cap", () => {
     expect(calls).toHaveLength(0);
   });
 
+  // Protects: concurrent runs overshooting the cap because the reservation is below a real run's cost.
+  // Highest measured run so far: HubSpot, $1.73 (notes/unicorn.md, 2026-12-07).
+  it("reserves at least the most expensive run measured so far", () => {
+    expect(RESERVE_USD).toBeGreaterThanOrEqual(1.73);
+  });
+
+  it("a $5 cap still allows two runs in a day", async () => {
+    const { deps, calls } = setup({ dailyCapUsd: 5, generate: async (app) => (calls.push(app), genResult({ costUsd: 2.5 })) });
+    await requestGuide("Acme CRM", "letmein", deps);
+    await requestGuide("Beta Desk", "letmein", deps);
+    expect(calls).toHaveLength(2);
+  });
+
   it("the cap resets on the next UTC day", async () => {
     const { deps, calls, store, advance } = setup();
     await store.addSpend("2026-12-06", 9.9);
@@ -162,7 +175,7 @@ describe("requestGuide: spend cap", () => {
       return genResult({ costUsd: 0.8 });
     };
     await requestGuide("Acme CRM", "letmein", deps);
-    expect(seenDuringRun).toBeCloseTo(1.5, 6);
+    expect(seenDuringRun).toBeCloseTo(RESERVE_USD, 6);
     expect(await store.getSpend("2026-12-06")).toBeCloseTo(0.8, 6);
   });
 });

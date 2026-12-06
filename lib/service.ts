@@ -6,7 +6,7 @@ import { toSlug } from "./composio";
 import type { GuideStore } from "./store";
 
 export const CACHE_MS = 7 * 24 * 60 * 60 * 1000;
-export const RESERVE_USD = 1.5; // above the measured $1.19/run; settled to the actual cost afterwards
+export const RESERVE_USD = 2.5; // above the costliest measured run (HubSpot, $1.73); settled to the actual cost afterwards
 const LOCK_MS = 6 * 60 * 1000; // longer than the route's max duration
 const MAX_INPUT = 100;
 
