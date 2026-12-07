@@ -1,0 +1,690 @@
+{
+  "checkedOn": "2026-12-07",
+  "rows": [
+    {
+      "app": "github",
+      "path": "decision.needOwnApp",
+      "dc": true,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/github",
+      "quote": "composio_managed_auth_schemes: [OAUTH2]",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "github",
+      "path": "decision.headline.questions.gated.claim",
+      "dc": true,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "quote": "A user or organization can own up to 100 OAuth apps.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.headline.blocker",
+      "dc": true,
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "quote": "When you create a new organization, OAuth app access restrictions are enabled by default.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.customerGate.claim",
+      "dc": true,
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "quote": "Users can request owner approval for OAuth apps they'd like to use, and organization owners receive a notification of pending requests.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.irreversibleChoices.1",
+      "dc": true,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "This change does not affect existing tokens. To replace a non-expiring token, have the user sign in again.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.launchRisks.0.claim",
+      "dc": true,
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "quote": "When OAuth app access restrictions are enabled, organization members and outside collaborators cannot authorize OAuth app access to organization resources.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.launchRisks.1.claim",
+      "dc": false,
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "quote": "All of these requests count towards your personal rate limit of 5,000 requests per hour.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.launchRisks.2.claim",
+      "dc": false,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "There is a limit of ten tokens that are issued per user/application/scope combination, and a rate limit of ten tokens created per hour.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "decision.launchRisks.3.claim",
+      "dc": false,
+      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+      "quote": "The access token expires after eight hours, and the refresh token expires after six months without use.",
+      "result": "found"
+    },
+    {
+      "app": "github",
+      "path": "setup.items.0.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/github",
+      "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "github",
+      "path": "setup.items.3.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/github",
+      "quote": "default scopes: repo, user, gist, notifications, project, workflow, codespace",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "github",
+      "path": "setup.items.4.claim",
+      "dc": false,
+      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+      "quote": "Applications that are owned by the organization are automatically given access to the organization's resources.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.needOwnApp",
+      "dc": true,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/gmail",
+      "quote": "composio_managed_auth_schemes: [\"OAUTH2\"]",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.headline.questions.dataReview.claim",
+      "dc": true,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "quote": "If you store or transmit restricted scope data on servers, then you need to complete a security assessment.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.headline.questions.identityCheck.claim",
+      "dc": true,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "quote": "As part of the brand verification process, Google requires verification of all domains that are associated with an application's OAuth consent screen and credentials.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.headline.blocker",
+      "dc": true,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "quote": "Every app that requests access to Google users' restricted data and has the ability to access data from or through a third-party server must go through a security assessment from Google-empanelled security assessors.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.otherBundles.0.questions.dataReview.claim",
+      "dc": true,
+      "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+      "quote": "For apps used only internally by your Google Workspace organization, scopes aren't listed on the consent screen and use of restricted or sensitive scopes doesn't require further review by Google.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.otherBundles.0.questions.identityCheck.claim",
+      "dc": true,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "quote": "Your app requires verification if configured for external users and displays a logo or display name on the OAuth consent screen.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.otherBundles.0.blocker",
+      "dc": true,
+      "url": "https://support.google.com/cloud/answer/13463817",
+      "quote": "Under User type, select Internal, and then click Save.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.customerGate.claim",
+      "dc": true,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+      "quote": "Sensitive scopes require review by Google before a Google Account can grant access and might be restricted by Google Workspace organization administrators.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.recurringObligation",
+      "dc": true,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "quote": "As mentioned previously, to keep access to any verified restricted scopes, apps must be reverified for compliance and complete a security assessment at least every 12 months after your assessor's Letter of Assessment (LOA) approval date.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.irreversibleChoices.0",
+      "dc": true,
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "quote": "The user cap applies over the entire lifetime of the project, and it cannot be reset or changed.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.launchRisks.0.claim",
+      "dc": true,
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "quote": "The user cap limits the number of users that can grant permission to your app when requesting unapproved sensitive or restricted scopes.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.launchRisks.1.claim",
+      "dc": true,
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "quote": "Authorizations by a test user will expire seven days from the time of consent.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "decision.launchRisks.2.claim",
+      "dc": false,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+      "quote": "If your app adds a new restricted scope, your app might need to be reassessed to cover the additional scope if it wasn't included in a prior security assessment.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "waiting.prepare.0",
+      "dc": false,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "quote": "The privacy policy must be visible to users, hosted within the same domain as your application's home page, and linked to on the OAuth consent screen of the Google API Console.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "waiting.rejectionReasons.1",
+      "dc": false,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance",
+      "quote": "Google's OAuth consent screen verification process requires verification of all domains associated with your project's home page, privacy policy, terms of service, authorized redirect URIs, or authorized JavaScript origins.",
+      "result": "found"
+    },
+    {
+      "app": "gmail",
+      "path": "setup.items.1.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/gmail",
+      "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "gmail",
+      "path": "setup.items.2.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/gmail",
+      "quote": "auth_schemes: [\"OAUTH2\", \"S2S_OAUTH2\"]",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "gmail",
+      "path": "setup.items.3.claim",
+      "dc": false,
+      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification",
+      "quote": "You need to verify the new branding configuration and click the Publish branding button before the updates take effect on your Published Branding and appear on your OAuth consent screen.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.needOwnApp",
+      "dc": true,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/linkedin",
+      "quote": "composio_managed_auth_schemes: [OAUTH2]; managed app scopes: openid, profile, w_member_social, email",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.headline.questions.gated.claim",
+      "dc": true,
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "quote": "Open Permissions are the only permissions that are available to all developers without special approval.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.headline.questions.dataReview.claim",
+      "dc": true,
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+      "quote": "The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal, under the Products tab on your application page.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.headline.blocker",
+      "dc": true,
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+      "quote": "Your Page super admin has 30 days to verify the app with the unique URL.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.otherBundles.0.questions.dataReview.claim",
+      "dc": true,
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-06",
+      "quote": "To access the Community Management APIs, every developer must complete an access request form(s) which LinkedIn will review and vet the developer and app to ensure the APIs will be used in accordance with our API terms and supported use cases.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.otherBundles.0.questions.identityCheck.claim",
+      "dc": true,
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+      "quote": "We were unable to verify that your organization is a legally registered, active entity.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.otherBundles.0.blocker",
+      "dc": true,
+      "url": "https://developer.linkedin.com/product-catalog/marketing/community-management-api",
+      "quote": "If your application is rejected, review application requirements, create a new app, and submit a new application.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.customerGate.claim",
+      "dc": true,
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "quote": "The Authorization Code Flow is used for applications to request permission from a LinkedIn member to access their account data.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.irreversibleChoices.0",
+      "dc": true,
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide?view=li-lms-2026-06",
+      "quote": "Only request Community Management API Development Tier access with a new developer application that doesn't have access to any other API product.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.irreversibleChoices.1",
+      "dc": true,
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+      "quote": "The LinkedIn page you associated with your app belongs to a different organization.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.launchRisks.0.claim",
+      "dc": false,
+      "url": "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits",
+      "quote": "Standard rate limits are not published in documentation.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "decision.launchRisks.2.claim",
+      "dc": false,
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+      "quote": "Keep in mind Sign In with LinkedIn using OpenID Connect does not verify user identities and should not be marketed as such.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "waiting.prepare.0",
+      "dc": false,
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-06",
+      "quote": "Prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "waiting.prepare.1",
+      "dc": false,
+      "url": "https://developer.linkedin.com/product-catalog/marketing/community-management-api",
+      "quote": "Are you prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy?",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "waiting.rejectionReasons.0",
+      "dc": false,
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+      "quote": "We were unable to verify that your organization is a legally registered, active entity.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "waiting.whileWaiting.0",
+      "dc": false,
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+      "quote": "You can access the status of your review by selecting Review in progress in the developer portal.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "waiting.ifRejected.0",
+      "dc": false,
+      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide?view=li-lms-2026-06",
+      "quote": "If your application is rejected, review the qualifications, create a new app, and submit a new Development tier access form.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "setup.items.1.claim",
+      "dc": false,
+      "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+      "quote": "Click Copy URL and send it to the Page super admin for verification.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "setup.items.2.claim",
+      "dc": false,
+      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+      "quote": "Select your app from My Apps, navigate to the Products tab, and add the Share on LinkedIn product which will grant you w_member_social.",
+      "result": "found"
+    },
+    {
+      "app": "linkedin",
+      "path": "setup.items.3.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/linkedin",
+      "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "linkedin",
+      "path": "setup.items.4.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/linkedin",
+      "quote": "default scopes: openid, profile, w_member_social, email",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.needOwnApp",
+      "dc": true,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
+      "quote": "composio_managed_auth_schemes: [OAUTH2]",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.headline.blocker",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+      "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.customerGate.claim",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+      "quote": "After the connected app usage restriction is enforced in September 2025, this user permission grants access to use uninstalled connected apps, bypassing the new usage restriction.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.recurringObligation",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+      "quote": "Salesforce will be announcing End-of-Support (EOS) for existing Connected Apps soon.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.launchRisks.0.claim",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+      "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.launchRisks.1.claim",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+      "quote": "Only packaged apps can be deployed to other orgs.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "decision.launchRisks.2.claim",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+      "quote": "However, no new connected apps can be created with the Spring ‘26 release unless enabled by Salesforce Support.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "waiting.whileWaiting.0",
+      "dc": false,
+      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+      "quote": "This new user permission is automatically assigned to the System Administrator standard profile.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "setup.items.0.claim",
+      "dc": true,
+      "url": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+      "quote": "Only packaged apps can be deployed to other orgs.",
+      "result": "found"
+    },
+    {
+      "app": "salesforce",
+      "path": "setup.items.1.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
+      "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "salesforce",
+      "path": "setup.items.2.claim",
+      "dc": false,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
+      "quote": "default scopes: full, refresh_token, openid",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "salesforce",
+      "path": "setup.items.5.claim",
+      "dc": false,
+      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+      "quote": "Custom profiles aren't automatically updated, including those previously cloned from the System Administrator standard profile.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.needOwnApp",
+      "dc": true,
+      "url": "https://backend.composio.dev/api/v3.1/toolkits/shopify",
+      "quote": "composio_managed_auth_schemes: []",
+      "result": "found",
+      "note": "API values"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.headline.questions.dataReview.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "Shopify will approve your app to use protected customer data if the requested data is the minimum amount required by your app to provide the merchant with the app functionality.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.headline.questions.identityCheck.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+      "quote": "If you selected Public distribution, then you can start creating your Shopify App Store listing, and submit your app for review when it's ready.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.headline.blocker",
+      "dc": true,
+      "url": "https://shopify.dev/docs/api/usage/access-scopes",
+      "quote": "You can add the relevant scopes to your app, but the API won't return data from non-development stores until your app is configured and approved for protected customer data use.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.otherBundles.0.questions.gated.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+      "quote": "If you selected Custom distribution, then generate an install link and send it to the store owner.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.otherBundles.0.blocker",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+      "quote": "Starting November 20, 2026, a custom app needs an IP allowlist before you can install it on a store outside your organization.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.otherBundles.1.questions.dataReview.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "Types and resources that don't refer to a single customer, such as the product query, aren't included.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.otherBundles.1.questions.identityCheck.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+      "quote": "If you selected Public distribution, then you can start creating your Shopify App Store listing, and submit your app for review when it's ready.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.recurringObligation",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "If we select your app for a data protection review, then we'll contact you with instructions on how to proceed.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.irreversibleChoices.0",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/distribution/select-distribution-method",
+      "quote": "You can't change the method after you select it, so review the capabilities and requirements before continuing.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.launchRisks.0.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/api/usage/access-scopes",
+      "quote": "If your app uses public distribution and needs to modify a theme or theme files, then it needs an exemption in addition to the write_themes scope.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.launchRisks.1.claim",
+      "dc": false,
+      "url": "https://shopify.dev/docs/api/usage/access-scopes",
+      "quote": "By default, read_orders provides read access and write_orders provides read and write access to orders created within the last 60 days.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.launchRisks.3.claim",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+      "quote": "Merchants still need to manually approve the new scopes in the Shopify admin.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "decision.launchRisks.4.claim",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+      "quote": "If your app is only used by stores in your own organization, you can use the client credentials grant:",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "waiting.prepare.0",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "If your app needs access to protected customer fields, then select the relevant fields, provide your reasons for using them, and click Apply reasons.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "waiting.prepare.1",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "Select a distribution method before you submit your app for review.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "waiting.whileWaiting.0",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "If your app is for testing or installed only on a development store, you can access customer data in development after Step 6.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "waiting.ifRejected.0",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "If you aren't approved to access the data that you requested, then you might need to update your app to handle errors or redacted data.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "setup.items.2.claim",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
+      "quote": "If your app isn't embedded in the Shopify admin, you can use the default `https://shopify.dev/apps/default-app-home`.",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "setup.items.3.claim",
+      "dc": false,
+      "url": "https://shopify.dev/docs/apps/launch/protected-customer-data",
+      "quote": "GraphQL Admin API queries for protected data return `null` until you complete these steps, with an error such as `This app is not approved to access the Customer object.`",
+      "result": "found"
+    },
+    {
+      "app": "shopify",
+      "path": "setup.items.4.claim",
+      "dc": true,
+      "url": "https://shopify.dev/docs/apps/launch/distribution",
+      "quote": "You can't change the distribution method after you select it.",
+      "result": "found"
+    }
+  ]
+}

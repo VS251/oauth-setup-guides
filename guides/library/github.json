@@ -181,7 +181,7 @@
           "text": "Turning on expiring tokens later doesn't affect tokens already issued. Users connected before the switch keep long-lived tokens until they sign in again.",
           "label": "sourced",
           "source": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
-          "quote": "Enabling this feature does not cause existing tokens to expire—they will continue to be long-lived.",
+          "quote": "This change does not affect existing tokens. To replace a non-expiring token, have the user sign in again.",
           "verifiedOn": "2026-12-07",
           "decisionCritical": true,
           "resolveBy": ""
