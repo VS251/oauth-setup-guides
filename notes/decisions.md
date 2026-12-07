@@ -91,3 +91,6 @@ One entry per non-obvious decision. Format:
 - **Chose:** style rules checked in code as warnings, not errors. An error triggers the repair pass, which re-sends ~350K input tokens (~$1.40); a warning is shown on the page for free. On Shopify v1 the checks flag exactly the two spots the human review found.
 - **Rejected:** GitHub second-account HITL test (time: 6.65h of 10h used at end of P3).
 - **Traces to:** A9, A12, A19
+
+## 2026-12-07: Keep RESERVE_USD at 2.5 after the $2.60 Salesforce run
+Salesforce cost $2.60, above the $2.50 reservation, so two overlapping runs could pass the daily cap by about $0.20. Kept at 2.5 (Varun): the worst case is cents, only happens when runs overlap, and the $20 Anthropic Console org limit (set, auto-reload off) is the hard stop. Goes in the README limitations. Raising it to 3.0 would break the "a $5 cap allows two $2.50 runs" case.

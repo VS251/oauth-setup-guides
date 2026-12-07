@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { loadLibrary, getLibraryGuide } from "../lib/library";
 import { entries as committed } from "../guides/library";
@@ -78,5 +78,26 @@ describe("the committed library", () => {
       .map((f) => f.slice(0, -5))
       .sort();
     expect(Object.keys(committed).sort()).toEqual(files);
+  });
+
+  // Protects: a "tested" label nobody can check. Every tested claim must point at a written attempt
+  // record (attempt:<name> → notes/hitl-<name>.md), and at least one console attempt has been recorded.
+  it("every tested claim cites an attempt with a record in notes/", () => {
+    const tested: string[] = [];
+    const walk = (n: unknown): void => {
+      if (Array.isArray(n)) return n.forEach(walk);
+      if (n && typeof n === "object") {
+        const o = n as Record<string, unknown>;
+        if ("verifiedOn" in o && o.label === "tested") tested.push(String(o.source));
+        Object.values(o).forEach(walk);
+      }
+    };
+    loadLibrary().forEach((g) => walk(g.guide));
+    expect(tested.length).toBeGreaterThan(0);
+    for (const source of tested) {
+      const name = source.replace(/^attempt:/, "");
+      expect(name).toMatch(/^[a-z0-9-]+$/);
+      expect(existsSync(join(__dirname, "..", "notes", `hitl-${name}.md`)), source).toBe(true);
+    }
   });
 });

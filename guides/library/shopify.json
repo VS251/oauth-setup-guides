@@ -491,11 +491,11 @@
         {
           "kind": "composio",
           "claim": {
-            "text": "When you create the app version, add https://backend.composio.dev/api/v1/auth-apps/add under Allowed redirection URL(s), then release the version.",
-            "label": "sourced",
-            "source": "https://backend.composio.dev/api/v3.1/toolkits/shopify",
-            "quote": "Default redirect URI in the auth config: https://backend.composio.dev/api/v1/auth-apps/add",
-            "verifiedOn": "2026-12-06",
+            "text": "Add the redirect URL shown in your Composio auth config (default https://backend.composio.dev/api/v1/auth-apps/add) under Allowed redirection URL(s), then release the version. Shopify refuses any URL not on that list; the v3 callback also works if set in both places.",
+            "label": "tested",
+            "source": "attempt:shopify-redirect",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
             "decisionCritical": false,
             "resolveBy": ""
           },
