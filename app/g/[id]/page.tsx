@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { GuideView } from "@/components/GuideView";
 import { getStore } from "@/lib/runtime";
+import { readLiveGuide } from "@/lib/service";
 
 const ID = /^[A-Za-z0-9_-]{12,32}$/;
 
@@ -10,8 +11,17 @@ async function LiveGuide({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const store = getStore();
   const record = ID.test(id) && store ? await store.getGuide(id) : null;
-  if (!record?.result.guide) notFound();
+  if (!record) notFound();
   const { result } = record;
+  const live = readLiveGuide(record);
+  if (!live) {
+    return (
+      <p className="mx-auto max-w-3xl px-6 py-10 text-zinc-700">
+        This guide for “{record.input}” was made with an older guide format and can&apos;t be shown. Generate it again from
+        the home page.
+      </p>
+    );
+  }
   return (
     <>
       <div className="mx-auto w-full max-w-3xl px-6 pt-4">
@@ -22,8 +32,8 @@ async function LiveGuide({ params }: { params: Promise<{ id: string }> }) {
         </p>
       </div>
       <GuideView
-        guide={result.guide!}
-        issues={result.issues}
+        guide={live.guide}
+        issues={live.issues}
         generatedAt={new Date(record.createdAt).toISOString().slice(0, 10)}
       />
     </>

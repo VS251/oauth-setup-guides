@@ -59,9 +59,10 @@ TIER (per capability bundle). Answer three questions in order, each yes/no/unkno
 2. dataReview: does the provider review how you handle user data for these scopes (sensitive/restricted scope review, security assessment)?
 3. identityCheck: does the provider check who you are or whether the app works (brand/domain verification, listing review) before full public use?
 tier = the first "yes" (gated → "gated", dataReview → "hard", identityCheck → "moderate"); all "no" → "easy". If an "unknown" comes before the first "yes", tier = "unknown". An "unknown" answer must have an "unknown" claim, and a yes/no answer must not.
-headline = the scopes in Composio's default auth config. Add otherBundles only when a different scope set gets a different tier (max ${LIMITS.otherBundles}).
+PATHS. headline = the path using the scopes in Composio's default auth config. Add otherBundles (other paths) only when a different scope set OR a different audience gets a different tier (max ${LIMITS.otherBundles}). A different audience is e.g. an app for one customer org (custom/private distribution) vs. a public app for many.
+Each path: name; audience = who should take it, one short phrase ("Public apps for many merchants"); blocker = a claim naming the one thing most likely to stop or delay this path (a review, a rule, a cap), with its evidence.
 
-DECISION-CRITICAL (decisionCritical: true) for: needOwnApp, every tier answer, approvalWait, customerGate, recurringObligation, irreversibleChoices. Elsewhere, true only if a wrong answer would change the developer's decision.
+DECISION-CRITICAL (decisionCritical: true) for: needOwnApp, every tier answer, every path's blocker, approvalWait, customerGate, recurringObligation, irreversibleChoices. Elsewhere, true only if a wrong answer would change the developer's decision.
 
 DECISION CARD (must fit one screen):
 - needOwnApp: whether Composio's managed app covers this, and why they might still need their own (branding on the consent screen, scopes outside the managed set, rate limits).

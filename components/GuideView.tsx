@@ -205,6 +205,7 @@ export function GuideView({ guide, issues, generatedAt }: Props) {
   const steps = guide.setup.items;
   const yours = steps.filter((s) => s.actor === "you").length;
   const tier = TIER[d.headline.tier];
+  const paths = [d.headline, ...d.otherBundles];
 
   return (
     <article className="mx-auto w-full max-w-3xl px-6 pb-16 text-zinc-900">
@@ -244,16 +245,35 @@ export function GuideView({ guide, issues, generatedAt }: Props) {
 
           <div className="rounded-xl border border-zinc-200 shadow-sm">
             <div className="space-y-3 p-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <TierBadge tier={d.headline.tier} large />
-                <span className="text-sm text-zinc-600">{tier.meaning}</span>
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand">
+                {paths.length > 1 ? "Which path fits you" : "Your path"}
+              </h3>
+              <div className="divide-y divide-zinc-100">
+                {paths.map((p, i) => (
+                  <div key={i} data-path={i} className="grid gap-x-4 gap-y-2 py-3 first:pt-0 sm:grid-cols-[7rem_1fr_1.5fr]">
+                    <div className="space-y-1">
+                      <span title={TIER[p.tier].meaning}>
+                        <TierBadge tier={p.tier} large={i === 0} />
+                      </span>
+                      {i === 0 && <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-400">Composio default</p>}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium [overflow-wrap:anywhere]">{p.name}</p>
+                      <p className="text-sm text-zinc-600">{p.audience}</p>
+                    </div>
+                    <div className="min-w-0">
+                      <p className="mb-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-400">Main blocker</p>
+                      <ClaimView claim={p.blocker} compact />
+                    </div>
+                  </div>
+                ))}
               </div>
               <details className="text-sm">
                 <summary className="cursor-pointer font-medium text-zinc-700 select-none hover:text-zinc-900">
-                  Why {tier.name}?{" "}
+                  {paths.length > 1 ? "Why these tiers?" : `Why ${tier.name}?`}{" "}
                   <span className="font-normal text-zinc-500">
                     Three questions, first “yes” sets the tier
-                    {d.otherBundles.length > 0 ? `; ${d.otherBundles.length + 1} scope sets compared` : ""}
+                    {d.otherBundles.length > 0 ? `; ${d.otherBundles.length + 1} paths compared` : ""}
                   </span>
                 </summary>
                 <div className="mt-3 space-y-3">

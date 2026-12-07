@@ -103,6 +103,14 @@ describe("buildPrompt", () => {
     expect(system).toMatch(/step numbers?/i);
     expect(system).toMatch(/lead-in/i); // quote must state the claim itself
   });
+
+  // Protects: v2b paths: an audience split (Shopify custom vs public) must become its own path.
+  it("system prompt asks for paths split by audience or scopes, each with audience and blocker", () => {
+    const { system } = buildPrompt("Shopify", facts(), "2026-12-06");
+    expect(system).toMatch(/audience/);
+    expect(system).toMatch(/blocker/);
+    expect(system).toMatch(/different audience/i);
+  });
 });
 
 describe("generateGuide", () => {

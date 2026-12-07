@@ -198,10 +198,42 @@ describe("GuideView layout (scannable, nothing cut)", () => {
   });
 
   // Protects: the tier explanation being disconnected from the tier.
-  it("offers 'Why <tier>?' next to the tier badge", () => {
+  it("offers 'Why these tiers?' right under the fork table, before the key facts", () => {
     const html = render();
-    expect(html).toContain("Why Hard?");
-    expect(html.indexOf("Why Hard?")).toBeLessThan(html.indexOf('data-fact="needOwnApp"'));
+    expect(html).toContain("Why these tiers?");
+    expect(html.indexOf('data-path="0"')).toBeLessThan(html.indexOf("Why these tiers?"));
+    expect(html.indexOf("Why these tiers?")).toBeLessThan(html.indexOf('data-fact="needOwnApp"'));
+  });
+
+  it("with a single path, the summary names its tier", () => {
+    const g = validGuide();
+    g.decision.otherBundles = [];
+    expect(render(g)).toContain("Why Hard?");
+  });
+
+  // Protects: the reader not seeing their own path (v1 showed one tier; Shopify custom vs public was invisible).
+  it("fork table: one row per path with tier, name, audience and blocker, before the recommendation", () => {
+    const g = validGuide();
+    const html = render(g);
+    const paths = [g.decision.headline, ...g.decision.otherBundles];
+    expect(count(html, "data-path=")).toBe(paths.length);
+    paths.forEach((p, i) => {
+      const start = html.indexOf(`data-path="${i}"`);
+      const row = html.slice(start, i + 1 < paths.length ? html.indexOf(`data-path="${i + 1}"`) : undefined);
+      expect(row).toContain(`data-tier="${p.tier}"`);
+      expect(row).toContain(p.name);
+      expect(row).toContain(p.audience);
+      expect(row).toContain(p.blocker.text);
+    });
+    expect(html.indexOf('data-path="0"')).toBeLessThan(html.indexOf(">Recommendation<"));
+  });
+
+  it("fork table marks the Composio default path", () => {
+    const html = render();
+    const row0 = html.slice(html.indexOf('data-path="0"'), html.indexOf('data-path="1"'));
+    expect(row0).toContain("Composio default");
+    const row1 = html.slice(html.indexOf('data-path="1"'), html.indexOf("Why these tiers?"));
+    expect(row1).not.toContain("Composio default");
   });
 });
 

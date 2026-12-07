@@ -91,3 +91,21 @@ All `tested` (observed in live responses).
 - Quote check (curl + normalize): 13/13 Shopify quotes found verbatim on the cited pages (2 needed markdown `**` stripped → P5 checker must strip markdown).
 - New vs manual baseline: Shopify rule "Starting November 20, 2026, a custom app needs an IP allowlist before you can install it on a store outside your organization" (select-distribution-method). Resolves P5 carry-over: "You can't change the distribution method after you select it" (distribution page). Setup link is the Dev Dashboard create-apps page (baseline Q14 was generic).
 - Weak spots: approvalWait (`unknown`) mentions "community threads report more than 2 weeks" with no source (a number with no page sentence); 2nd irreversible choice isn't truly irreversible.
+
+## Live HubSpot run on the deployed site (2026-12-07, `tested`)
+- Run record `og:guide:fSJH9cxYV8b2iUL2` (Upstash). Met the bar on attempt 1; 136s; 353k in / 12.9k out; 6 searches, 8 fetches (limit hit); $1.73.
+- Overturned my hypothesis "Marketplace listing optional": 25-install cap until Ecosystem Quality review; listing needs 3 active installs; initial review ≤10 business days (all quoted). Found: legacy public apps can't be created since June 23, 2026.
+- Weak spots: customer-gate quote is a lead-in ("The following users can install an app…"); sensitive-scope path from a search snippet after the fetch limit.
+
+## Shopify v1 → v2 (prompt v2a + v2b paths), 2026-12-07, `tested`
+- `guides/shopify.agent.v2.json` (now the library entry). Met the bar on attempt 1, 0 issues; 149s; 374k in / 11.8k out; 6 searches, 10 fetches (limit hit again); $1.79.
+- Review items, v1 → v2:
+  - Fork table with the IP-allowlist caveat: FIXED. 3 paths: Hard (public, default scopes), Easy (custom; blocker = Nov 20, 2026 IP-allowlist rule, quoted), Moderate (public, no customer data).
+  - Customer gate: FIXED. per_org_install → none (merchant approves on their own store).
+  - Recommendation names its unknowns: FIXED ("egress IPs … still unknown", "review time is unknown"); no longer contradicts its own risk.
+  - Unsourced "community >2 weeks": FIXED (removed).
+  - First person, step-number references: FIXED (0 checker warnings; v1 had 1 each).
+  - Weak 2nd irreversible choice: IMPROVED (now "create under a Partner org", with a quote that the Distribution card only exists there).
+  - Fetch resolveBy URLs before "unknown": NOT FIXED. approvalWait and the Moderate path's blocker still point at an unfetched submit-app-for-review URL; the 10-fetch limit was used up.
+  - Quotes must state the claim: PARTLY. One non-DC risk (client credentials) quotes a lead-in ending in ":" that lacks the "24 hours" figure. Feeds the P5 quote checker.
+- New findings vs v1: write_themes needs an exemption for public apps; read_orders covers only 60 days; new scopes need each merchant's manual approval.

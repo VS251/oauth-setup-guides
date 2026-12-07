@@ -27,6 +27,8 @@ export function validGuide(): Guide {
         scopes: ["read_orders", "read_customers"],
         questions: { gated: no(), dataReview: yes(), identityCheck: yes() },
         tier: "hard",
+        audience: "Public apps for many merchants",
+        blocker: claim({ text: "Protected customer data review before launch." }),
       },
       otherBundles: [
         {
@@ -34,6 +36,8 @@ export function validGuide(): Guide {
           scopes: ["read_products"],
           questions: { gated: no(), dataReview: no(), identityCheck: yes() },
           tier: "moderate",
+          audience: "Catalog-only apps",
+          blocker: claim({ text: "App Store listing review." }),
         },
       ],
       effort: claim({ text: "Several hours of setup.", label: "inferred", source: "", quote: "", decisionCritical: false }),

@@ -32,6 +32,10 @@ const BundleSchema = z.strictObject({
     identityCheck: AnswerSchema,
   }),
   tier: Tier,
+  /** Who this path is for, e.g. "Apps for one merchant or one Plus org". */
+  audience: z.string(),
+  /** The one thing most likely to stop or delay this path. */
+  blocker: ClaimSchema,
 });
 
 const GuideSchema = z.strictObject({
@@ -138,11 +142,14 @@ const blank = (s: string) => !s.trim();
 type ClaimAt = { path: string; claim: Claim; mustBeDC: boolean };
 
 function bundleClaims(b: Bundle, path: string): ClaimAt[] {
-  return (["gated", "dataReview", "identityCheck"] as const).map((k) => ({
-    path: `${path}.questions.${k}.claim`,
-    claim: b.questions[k].claim,
-    mustBeDC: true,
-  }));
+  return [
+    ...(["gated", "dataReview", "identityCheck"] as const).map((k) => ({
+      path: `${path}.questions.${k}.claim`,
+      claim: b.questions[k].claim,
+      mustBeDC: true,
+    })),
+    { path: `${path}.blocker`, claim: b.blocker, mustBeDC: true },
+  ];
 }
 
 function allClaims(g: Guide): ClaimAt[] {
@@ -223,6 +230,7 @@ export function checkGuide(input: unknown, origin: Origin): { guide: Guide | nul
     ...d.otherBundles.map((b, i): [Bundle, string] => [b, `decision.otherBundles.${i}`]),
   ];
   for (const [b, path] of bundles) {
+    if (blank(b.audience)) err("AUDIENCE_MISSING", path, "Every path must say who it is for.");
     const expected = deriveTier(b.questions);
     if (b.tier !== expected) err("TIER_MISMATCH", path, `Answers give tier "${expected}", guide says "${b.tier}".`);
   }

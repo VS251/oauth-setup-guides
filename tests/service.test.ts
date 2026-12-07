@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { requestGuide, RESERVE_USD, type ServiceDeps } from "../lib/service";
+import { readLiveGuide, requestGuide, RESERVE_USD, type ServiceDeps } from "../lib/service";
 import { memoryStore } from "../lib/store";
 import type { GenerateResult } from "../lib/agent";
 import { validGuide } from "./fixtures/validGuide";
@@ -177,6 +177,25 @@ describe("requestGuide: spend cap", () => {
     await requestGuide("Acme CRM", "letmein", deps);
     expect(seenDuringRun).toBeCloseTo(RESERVE_USD, 6);
     expect(await store.getSpend("2026-12-06")).toBeCloseTo(0.8, 6);
+  });
+});
+
+describe("readLiveGuide (share page)", () => {
+  // Protects: a stored guide in an older format (pre-paths) crashing the share page.
+  it("re-checks a stored guide; an older format → null, not a crash", async () => {
+    const { deps, store } = setup();
+    const r = await requestGuide("Acme CRM", "letmein", deps);
+    if (r.status !== 200 || r.kind !== "live") throw new Error("unreachable");
+    const rec = (await store.getGuide(r.path.replace("/g/", "")))!;
+    expect(readLiveGuide(rec)?.guide.app.name).toBe("Acme CRM");
+
+    const old = structuredClone(rec);
+    delete (old.result.guide!.decision.headline as { blocker?: unknown }).blocker;
+    expect(readLiveGuide(old)).toBeNull();
+  });
+
+  it("a record without a guide → null", () => {
+    expect(readLiveGuide({ id: "x", key: "k", input: "k", createdAt: 0, result: genResult({ guide: null }) })).toBeNull();
   });
 });
 

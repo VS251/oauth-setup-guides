@@ -2,8 +2,9 @@
 // Cheapest answers first; money is only spent after every free path is ruled out.
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import type { GenerateResult } from "./agent";
+import { checkGuide, type Guide, type Issue } from "./guide";
 import { toSlug } from "./composio";
-import type { GuideStore } from "./store";
+import type { GuideRecord, GuideStore } from "./store";
 
 export const CACHE_MS = 7 * 24 * 60 * 60 * 1000;
 export const RESERVE_USD = 2.5; // above the costliest measured run (HubSpot, $1.73); settled to the actual cost afterwards
@@ -28,6 +29,16 @@ function passcodeMatches(given: string, expected: string): boolean {
   // Hash both so lengths match; timingSafeEqual then avoids leaking the passcode through timing.
   const h = (s: string) => createHash("sha256").update(s).digest();
   return timingSafeEqual(h(given), h(expected));
+}
+
+/**
+ * The guide to show on a share page, re-checked against the current schema. A record saved in an
+ * older guide format (or corrupted) returns null instead of crashing the page.
+ */
+export function readLiveGuide(record: GuideRecord): { guide: Guide; issues: Issue[] } | null {
+  if (!record.result.guide) return null;
+  const { guide, issues } = checkGuide(record.result.guide, "agent");
+  return guide ? { guide, issues } : null;
 }
 
 const dayKey = (ms: number) => new Date(ms).toISOString().slice(0, 10);

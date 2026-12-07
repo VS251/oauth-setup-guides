@@ -71,6 +71,41 @@ describe("checkGuide: style warnings (warnings, so they never trigger a paid rep
   });
 });
 
+describe("checkGuide: paths (audience + blocker)", () => {
+  // Protects: a path the reader can't match to their situation.
+  it("blank audience on any path → AUDIENCE_MISSING", () => {
+    const g = validGuide();
+    g.decision.otherBundles[0].audience = "  ";
+    const r = checkGuide(g, "agent");
+    expect(r.issues).toContainEqual(expect.objectContaining({ code: "AUDIENCE_MISSING", path: "decision.otherBundles.0", severity: "error" }));
+  });
+
+  // Protects: the main blocker of a path being treated as a side note (it drives the choice of path).
+  it("blocker must be decision-critical", () => {
+    const g = validGuide();
+    g.decision.headline.blocker = claim({ decisionCritical: false });
+    expect(checkGuide(g, "agent").issues).toContainEqual(
+      expect.objectContaining({ code: "DC_REQUIRED", path: "decision.headline.blocker" }),
+    );
+  });
+
+  it("blocker gets the normal claim checks (sourced + DC needs a quote)", () => {
+    const g = validGuide();
+    g.decision.otherBundles[0].blocker = claim({ quote: "" });
+    expect(checkGuide(g, "agent").issues).toContainEqual(
+      expect.objectContaining({ code: "QUOTE_MISSING", path: "decision.otherBundles.0.blocker" }),
+    );
+  });
+
+  // Protects: v1 guides (no audience / blocker) silently rendering half a fork table.
+  it("a v1 guide without audience/blocker → SCHEMA error", () => {
+    const g = validGuide() as unknown as { decision: { headline: Record<string, unknown> } };
+    delete g.decision.headline.audience;
+    delete g.decision.headline.blocker;
+    expect(codes(checkGuide(g, "agent"))).toContain("SCHEMA");
+  });
+});
+
 describe("checkGuide", () => {
   it("a guide meeting the bar has no issues", () => {
     const r = checkGuide(validGuide(), "agent");
