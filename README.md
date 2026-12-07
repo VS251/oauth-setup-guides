@@ -6,6 +6,8 @@ Before an agent builder's users can connect Gmail or Shopify, someone has to reg
 
 So each guide is built around the moment before commitment, because that's the only point where the unpredictability is still cheap to act on. Setup and the review wait come after it, in that order.
 
+This took about 10 hours against the 6 to 8 budget. I went over on purpose rather than cut the verification work.
+
 ## What a guide answers
 
 The top of every guide is a decision card:
@@ -155,30 +157,10 @@ To add a guide to the library, copy the run file to `guides/library/<slug>.json`
 
 ## Limitations
 
-- The live generator allows about 2 runs a day at a $5 cap. A run costs $0.77 to $2.60.
-- The reservation is $2.50 and the costliest run was $2.60, so two overlapping runs can pass the cap by about 20 cents. I left it, because the Anthropic Console spend limit is the hard stop.
-- If a run is killed at the 300 s limit, the lock holds for up to 6 minutes and the reservation isn't refunded.
-- There's no per-IP limit. A missing share link shows a not-found page with HTTP 200, and share links last 30 days.
-- Mapping a name or URL to a slug is a best guess. "shop ify" and "shopify.com" both work, but unusual names may miss the library.
-- Live guides saved in an older format show "made with an older guide format" instead of rendering.
+- Live generation costs $0.77 to $2.60 a run, so the deployed site allows about 2 runs a day at its $5 cap. Each run reserves $2.50 up front and the costliest run so far was $2.60, so two runs started at the same moment can pass the cap by about 20 cents. The Anthropic Console spend limit is the hard stop.
 - Only Gmail and Salesforce had the manual audit. GitHub, LinkedIn and Shopify only had the automated quote check.
-- The agent uses up its fetch budget on every run, so "fetch the resolve page before writing unknown" doesn't happen yet.
-- 4 of the 5 library apps have a Composio managed app. I picked them to span the tiers (Easy to Hard, one Unknown path), and the live generator covers bring-your-own apps like HubSpot.
-- Safari may ignore `autocomplete="off"` on the app field.
-
-## Time
-
-About 10 hours against the 6 to 8 budget. I went over on purpose rather than cut the verification work.
-
-| Phase | Hours | What |
-|---|---|---|
-| Understand the problem | 2.0 | Composio's auth model hands-on (provider OAuth app → auth config → connected accounts). Budget was 1. |
-| Guide design | 0.5 | Tier rules, labels, which apps |
-| Manual baseline | 0.9 | Shopify guide by hand, then review |
-| Agent and live generation | 3.25 | Schema and checker, agent, guide page, Redis, deploy, first live run |
-| Library and console test | 1.5 | Prompt v2, 4 library runs, Shopify redirect test |
-| Verification | 1.0 | Quote checker, manual audit, corrections |
-| README and shipping | ~0.75 | |
+- The agent uses up its fetch budget on every run, so it doesn't yet open the "to resolve" page before settling on unknown.
+- 4 of the 5 library apps have a Composio managed app. I picked them to span the tiers, and the live generator covers bring-your-own apps like HubSpot.
 
 ## Where things are
 
