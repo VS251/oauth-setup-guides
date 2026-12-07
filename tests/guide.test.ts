@@ -8,7 +8,7 @@ const errorsAt = (r: ReturnType<typeof checkGuide>, code: string) =>
   r.issues.filter((i) => i.code === code && i.severity === "error").map((i) => i.path);
 
 describe("deriveTier: ordered questions, first yes wins", () => {
-  // Protects: the tier rule itself (guide-schema.md). Unknown before the first yes → can't be sure.
+  // Protects: the tier rule itself (lib/guide.ts). Unknown before the first yes → can't be sure.
   it.each([
     [["yes", "yes", "yes"], "gated"],
     [["no", "yes", "yes"], "hard"],

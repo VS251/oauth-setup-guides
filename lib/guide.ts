@@ -1,4 +1,4 @@
-// Guide format (notes/guide-schema.md) and the quality bar a guide must meet to enter the library.
+// Guide format and the quality bar a guide must meet to enter the library.
 // One zod definition gives the TS type, runtime validation, and the JSON schema sent to the API.
 // Length limits live in checkGuide, not the schema: structured outputs reject length constraints.
 // "" means none (not null): structured outputs allow at most 16 union-typed fields, and each nullable counts.

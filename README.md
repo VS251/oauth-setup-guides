@@ -168,7 +168,17 @@ To add a guide to the library, copy the run file to `guides/library/<slug>.json`
 
 ## Time
 
-About 10 hours against the 6 to 8 budget. I went over on purpose rather than cut the verification work. The biggest overrun was the first two hours learning Composio's auth model (provider OAuth app → auth config → connected accounts) hands-on. The per-phase log is in `notes/roadmap.md`.
+About 10 hours against the 6 to 8 budget. I went over on purpose rather than cut the verification work.
+
+| Phase | Hours | What |
+|---|---|---|
+| Understand the problem | 2.0 | Composio's auth model hands-on (provider OAuth app → auth config → connected accounts). Budget was 1. |
+| Guide design | 0.5 | Tier rules, labels, which apps |
+| Manual baseline | 0.9 | Shopify guide by hand, then review |
+| Agent and live generation | 3.25 | Schema and checker, agent, guide page, Redis, deploy, first live run |
+| Library and console test | 1.5 | Prompt v2, 4 library runs, Shopify redirect test |
+| Verification | 1.0 | Quote checker, manual audit, corrections |
+| README and shipping | ~0.75 | |
 
 ## Where things are
 
@@ -179,5 +189,5 @@ lib/service.ts        live path: passcode → library → cache → lock → res
 lib/quotes.ts         quote matching for the verification script
 components/GuideView  the guide page
 guides/library/       the 5 guides (JSON); guides/*.agent.*.json are raw run records
-notes/                decisions, sources, verification report, console test log, roadmap
+notes/                decisions, sources (every run), verification report, console test log
 ```
