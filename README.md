@@ -6,8 +6,6 @@ Before an agent builder's users can connect Gmail or Shopify, someone has to reg
 
 So each guide is built around the moment before commitment, because that's the only point where the unpredictability is still cheap to act on. Setup and the review wait come after it, in that order.
 
-This took about 10 hours against the 6 to 8 budget. I went over on purpose rather than cut the verification work.
-
 ## What a guide answers
 
 The top of every guide is a decision card:
