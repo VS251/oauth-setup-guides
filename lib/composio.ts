@@ -1,4 +1,4 @@
-// Composio facts fetched by code before the research agent runs (decisions.md: Stack).
+// Composio facts fetched by code before the research agent runs.
 // Never throws: anything we can't establish is left undefined (= unknown) and explained in `errors`.
 
 const BASE_URL = "https://backend.composio.dev/api/v3.1";

@@ -105,6 +105,7 @@ So both work. What matters is that the URL in the auth config is on the app's al
 - **Sensitive-scope review counts as Hard.** The restricted-vs-sensitive difference lives in the recurring-obligation field, not a fifth tier.
 - **The customer gate is its own field, not part of the tier.** It's paid per customer and outside the developer's control.
 - **Next.js on Vercel, Upstash Redis, library guides as JSON in the repo.** I rejected Python plus a separate frontend (two deploys) and Managed Agents (one research task per request doesn't need a hosted session).
+- **The quality bar lives in code, not in the prompt.** A prompt rule can't be checked. `checkGuide()` can, and a library guide that fails it fails the build.
 - **Passcode, global daily spend cap, 7-day cache and per-app lock** instead of per-visitor rate limiting. It's a reviewer-only link.
 
 ## Running this at 100 apps
@@ -171,5 +172,5 @@ lib/service.ts        live path: passcode → library → cache → lock → res
 lib/quotes.ts         quote matching for the verification script
 components/GuideView  the guide page
 guides/library/       the 5 guides (JSON); guides/*.agent.*.json are raw run records
-notes/                decisions, sources (every run), verification report, console test log
+notes/                sources (every run), verification report, console test log
 ```

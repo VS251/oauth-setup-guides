@@ -16,7 +16,7 @@ const render = (guide: Guide = validGuide()) =>
 const count = (html: string, s: string) => html.split(s).length - 1;
 
 describe("GuideView", () => {
-  // Protects: journey order (decisions.md 2026-12-06): decide, then set up, then wait for review.
+  // Protects: journey order: decide, then set up, then wait for review.
   it("renders decision card, then setup, then waiting", () => {
     const html = render();
     const a = html.indexOf('id="decide"');

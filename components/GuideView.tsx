@@ -1,4 +1,4 @@
-// Renders a guide in journey order: decide → set up → wait for review (decisions.md).
+// Renders a guide in journey order: decide → set up → wait for review.
 // Layout: answer first (tier, recommendation, key facts as one table), evidence one click away per claim.
 // Server component, no client JS: toggles are <details>.
 import type { Bundle, Claim, Guide, Issue } from "@/lib/guide";

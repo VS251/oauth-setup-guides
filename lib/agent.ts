@@ -1,5 +1,5 @@
 // Research agent: app name → guide. One streamed Messages API call with server-side web tools and
-// the guide JSON schema as output format (decisions.md: Stack; confirmed live, sources.md).
+// the guide JSON schema as output format (confirmed live, sources.md).
 // Never throws: failures come back as `error`; quality-bar failures come back as `issues`.
 import Anthropic from "@anthropic-ai/sdk";
 import { getComposioFacts, type ComposioFacts } from "./composio";
