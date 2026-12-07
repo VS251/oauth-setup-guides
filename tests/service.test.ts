@@ -146,7 +146,7 @@ describe("requestGuide: spend cap", () => {
   });
 
   // Protects: concurrent runs overshooting the cap because the reservation is below a real run's cost.
-  // Highest measured run so far: HubSpot, $1.73 (notes/unicorn.md, 2026-12-07).
+  // Highest measured run so far: HubSpot, $1.73 (notes/sources.md, 2026-12-07).
   it("reserves at least the most expensive run measured so far", () => {
     expect(RESERVE_USD).toBeGreaterThanOrEqual(1.73);
   });
