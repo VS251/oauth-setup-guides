@@ -109,3 +109,20 @@ All `tested` (observed in live responses).
   - Fetch resolveBy URLs before "unknown": NOT FIXED. approvalWait and the Moderate path's blocker still point at an unfetched submit-app-for-review URL; the 10-fetch limit was used up.
   - Quotes must state the claim: PARTLY. One non-DC risk (client credentials) quotes a lead-in ending in ":" that lacks the "24 hours" figure. Feeds the P5 quote checker.
 - New findings vs v1: write_themes needs an exemption for public apps; read_orders covers only 60 days; new scopes need each merchant's manual approval.
+
+## Library runs, prompt v2b (2026-12-07)
+
+`scripts/generate.mts <app> v2`, sequential. Raw records: `guides/<app>.agent.v2.json`.
+
+| App | Paths (tier · name) | Gate | Attempts | Time | Cost | Searches / fetches |
+|---|---|---|---|---|---|---|
+| GitHub | Easy · public OAuth app | org_approval | 2 | 119s | $0.90 | 5 / 10 |
+| Gmail | Hard · public, default scopes; Easy · internal Workspace app | none | 1 | 90s | $0.77 | 7 / 6 |
+| Salesforce | Easy · packaged External Client App; Unknown · AppExchange listing | per_org_install | 2 | 182s | $2.60 | 7 / 8 |
+| LinkedIn | Easy · self-serve sign-in + share; Hard · Community Management API | none | 2 | 140s | $1.19 | 6 / 6 |
+
+Total $5.46. Not yet audited (P5). Things to check in the audit:
+- Salesforce: "Easy" tier sits next to a per-org install gate; the tier rubric measures provider review only, so a reader may read "Easy" as "easy to roll out".
+- Salesforce approval wait leans on a third-party guide (labelled inferred, correctly).
+- Gmail gate "none": Workspace admins can restrict third-party apps; check whether that should be org_approval for Workspace customers.
+- Salesforce $2.60 is above RESERVE_USD (2.5).

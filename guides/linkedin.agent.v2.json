@@ -1,0 +1,424 @@
+{
+  "generatedAt": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "run": {
+    "meetsBar": true,
+    "attempts": 2,
+    "apiCalls": 2,
+    "usage": {
+      "inputTokens": 206344,
+      "outputTokens": 15432,
+      "webSearches": 6,
+      "webFetches": 6
+    },
+    "costUsd": 1.194016,
+    "ms": 139933,
+    "issues": [],
+    "error": null
+  },
+  "facts": {
+    "input": "LinkedIn",
+    "slug": "linkedin",
+    "found": true,
+    "fetchedAt": "2026-12-07T00:44:23.728Z",
+    "sources": [
+      "https://backend.composio.dev/api/v3.1/toolkits/linkedin"
+    ],
+    "errors": [],
+    "name": "LinkedIn",
+    "managedOAuth": true,
+    "authSchemes": [
+      "OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "defaultScopes": [
+      "openid",
+      "profile",
+      "w_member_social",
+      "email"
+    ],
+    "managedAppScopes": [
+      "openid",
+      "profile",
+      "w_member_social",
+      "email"
+    ]
+  },
+  "guide": {
+    "app": {
+      "name": "LinkedIn",
+      "slug": "linkedin",
+      "website": "https://www.linkedin.com"
+    },
+    "decision": {
+      "needOwnApp": {
+        "text": "Not strictly. Composio's managed app covers all four default scopes. You'd want your own app for your brand on the consent screen, your own rate-limit quota, or Page (organization) scopes.",
+        "label": "sourced",
+        "source": "https://backend.composio.dev/api/v3.1/toolkits/linkedin",
+        "quote": "composio_managed_auth_schemes: [OAUTH2]; managed app scopes: openid, profile, w_member_social, email",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "headline": {
+        "name": "Self-serve member sign-in + posting (Sign In with LinkedIn using OpenID Connect + Share on LinkedIn)",
+        "scopes": [
+          "openid",
+          "profile",
+          "email",
+          "w_member_social"
+        ],
+        "questions": {
+          "gated": {
+            "answer": "no",
+            "claim": {
+              "text": "profile, email and w_member_social are Open Permissions. Any developer can add them from the Products tab without a partner program or a paid plan.",
+              "label": "sourced",
+              "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+              "quote": "Open Permissions are the only permissions that are available to all developers without special approval.",
+              "verifiedOn": "2026-12-07",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          },
+          "dataReview": {
+            "answer": "no",
+            "claim": {
+              "text": "LinkedIn doesn't review how you handle data for these scopes. You add the products yourself through self-service.",
+              "label": "sourced",
+              "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+              "quote": "The following permissions are available to all developers, and may be added via self-service through the LinkedIn Developer Portal, under the Products tab on your application page.",
+              "verifiedOn": "2026-12-07",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          },
+          "identityCheck": {
+            "answer": "no",
+            "claim": {
+              "text": "These products have no LinkedIn listing or app review. Associating the app with a Page is approved by your own Page super admin, not by LinkedIn, so it doesn't count as a provider identity check.",
+              "label": "inferred",
+              "source": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+              "quote": "You must send an app verification request to your Page super admin who is responsible for approving or denying the request to associate an app with a LinkedIn Page.",
+              "verifiedOn": "2026-12-07",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          }
+        },
+        "tier": "easy",
+        "audience": "Any app where members connect their own profile and post as themselves",
+        "blocker": {
+          "text": "The most likely delay is getting a super admin of your company's LinkedIn Page to approve the app verification link. The link expires after 30 days.",
+          "label": "sourced",
+          "source": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+          "quote": "Your Page super admin has 30 days to verify the app with the unique URL.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      },
+      "otherBundles": [
+        {
+          "name": "Community Management API (post and read as a company Page)",
+          "scopes": [
+            "w_organization_social",
+            "r_organization_social",
+            "rw_organization_admin"
+          ],
+          "questions": {
+            "gated": {
+              "answer": "no",
+              "claim": {
+                "text": "Access comes through a free access request form in the developer portal, not a paid plan or a sales contact. A review follows, covered under data review.",
+                "label": "inferred",
+                "source": "https://developer.linkedin.com/product-catalog/marketing/community-management-api",
+                "quote": "Create an app, add Community Management API product, and complete the access form under My Apps > select an app > Products.",
+                "verifiedOn": "2026-12-07",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            },
+            "dataReview": {
+              "answer": "yes",
+              "claim": {
+                "text": "LinkedIn reviews and vets the developer and the app to check that the use case fits its API terms and data restrictions.",
+                "label": "sourced",
+                "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-06",
+                "quote": "To access the Community Management APIs, every developer must complete an access request form(s) which LinkedIn will review and vet the developer and app to ensure the APIs will be used in accordance with our API terms and supported use cases.",
+                "verifiedOn": "2026-12-07",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            },
+            "identityCheck": {
+              "answer": "yes",
+              "claim": {
+                "text": "LinkedIn checks that your organization is a legally registered, active entity, and also checks your business email and website.",
+                "label": "sourced",
+                "source": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+                "quote": "We were unable to verify that your organization is a legally registered, active entity.",
+                "verifiedOn": "2026-12-07",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            }
+          },
+          "tier": "hard",
+          "audience": "Apps that manage company Pages for many customers",
+          "blocker": {
+            "text": "The review is two-stage: Development tier first, then Standard tier. The docs give no review time, and a rejection means you have to create a new app and apply again.",
+            "label": "sourced",
+            "source": "https://developer.linkedin.com/product-catalog/marketing/community-management-api",
+            "quote": "If your application is rejected, review application requirements, create a new app, and submit a new application.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        }
+      ],
+      "effort": {
+        "text": "Plan on about 1–2 hands-on hours: create the app, add two products, set the redirect URL and paste the credentials into Composio.",
+        "label": "inferred",
+        "source": "",
+        "quote": "",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": false,
+        "resolveBy": ""
+      },
+      "approvalWait": {
+        "text": "LinkedIn has no approval wait for the default scopes because the products are self-serve. The only calendar wait is your Page super admin approving the app verification, which can take up to 30 days.",
+        "label": "inferred",
+        "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+        "quote": "Open Permissions are the only permissions that are available to all developers without special approval.",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "customerGate": {
+        "value": "none",
+        "claim": {
+          "text": "Each LinkedIn member approves your app's permission request on their own in the 3-legged flow. No admin approval is needed.",
+          "label": "sourced",
+          "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+          "quote": "The Authorization Code Flow is used for applications to request permission from a LinkedIn member to access their account data.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      },
+      "recurringObligation": {
+        "text": "None found for the default scopes. Members do have to re-authorize periodically, because tokens expire and the default products may not get programmatic refresh tokens.",
+        "label": "inferred",
+        "source": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+        "quote": "",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": true,
+        "resolveBy": "Check the programmatic refresh tokens page to see whether your app's products get refresh tokens."
+      },
+      "irreversibleChoices": [
+        {
+          "text": "Community Management API Development tier has to be requested on a new app that has no other API products. Keep any app meant for Page APIs separate from your Share on LinkedIn app.",
+          "label": "sourced",
+          "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide?view=li-lms-2026-06",
+          "quote": "Only request Community Management API Development Tier access with a new developer application that doesn't have access to any other API product.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        },
+        {
+          "text": "Pick the right LinkedIn Page when you create the app. If the Page belongs to a different organization, a later product review fails.",
+          "label": "sourced",
+          "source": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+          "quote": "The LinkedIn page you associated with your app belongs to a different organization.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      ],
+      "launchRisks": [
+        {
+          "trigger": "Only if your users make a lot of API calls",
+          "claim": {
+            "text": "Calls are limited per 24 hours and reset at midnight UTC. Standard limits aren't published, so you see them only in the app's Analytics page after you make a call.",
+            "label": "sourced",
+            "source": "https://learn.microsoft.com/en-us/linkedin/shared/api-guide/concepts/rate-limits",
+            "quote": "Standard rate limits are not published in documentation.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if you need to post as a company Page",
+          "claim": {
+            "text": "Page posting needs the Community Management API, which has its own review. The docs give no review time, so your launch date can't depend on it.",
+            "label": "inferred",
+            "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-06",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": "Apply for Development tier and track the status in the developer portal."
+          }
+        },
+        {
+          "trigger": "Only if you market LinkedIn sign-in as identity verification",
+          "claim": {
+            "text": "LinkedIn says OpenID Connect sign-in doesn't verify identity, so don't advertise it that way.",
+            "label": "sourced",
+            "source": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/sign-in-with-linkedin-v2",
+            "quote": "Keep in mind Sign In with LinkedIn using OpenID Connect does not verify user identities and should not be marketed as such.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          }
+        }
+      ],
+      "recommendation": "Create the app under your company Page today and send the verification link to the Page super admin right away. Add both self-serve products, set Composio's redirect URL, and launch. If you need Page posting, apply for Community Management on a separate new app now; the docs give no review time."
+    },
+    "waiting": {
+      "prepare": [
+        {
+          "text": "For Community Management, have a company and product overview, a use-case description and test credentials ready, plus a screencast showing a user completing the OAuth flow.",
+          "label": "sourced",
+          "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-06",
+          "quote": "Prepare to provide a company and product overview, description of your use case, and test credentials for our reviewers to review your application.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        },
+        {
+          "text": "Have your business email, your organization's legal name, registered address, website and privacy policy ready.",
+          "label": "sourced",
+          "source": "https://developer.linkedin.com/product-catalog/marketing/community-management-api",
+          "quote": "Are you prepared to share your business email address and your organization’s legal name, registered address, website, and privacy policy?",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "rejectionReasons": [
+        {
+          "text": "Reviews fail when LinkedIn can't verify your email, your organization's legal registration or your website, or when the linked Page belongs to someone else.",
+          "label": "sourced",
+          "source": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+          "quote": "We were unable to verify that your organization is a legally registered, active entity.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "whileWaiting": [
+        {
+          "text": "Launch member-level features on your self-serve app while the Community Management review runs. Check progress under 'Review in progress' in the developer portal.",
+          "label": "sourced",
+          "source": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+          "quote": "You can access the status of your review by selecting Review in progress in the developer portal.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "ifRejected": [
+        {
+          "text": "Review the qualifications, create a new app and submit a new Development tier form. You can't reapply on the rejected app.",
+          "label": "sourced",
+          "source": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management/community-management-api-migration-guide?view=li-lms-2026-06",
+          "quote": "If your application is rejected, review the qualifications, create a new app, and submit a new Development tier access form.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ]
+    },
+    "setup": {
+      "providerDocsUrl": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+      "items": [
+        {
+          "kind": "console",
+          "claim": {
+            "text": "Create the app in the LinkedIn Developer Portal, linked to your company's LinkedIn Page and with your logo, then accept the API terms.",
+            "label": "inferred",
+            "source": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Requires your LinkedIn login and acceptance of legal terms."
+        },
+        {
+          "kind": "console",
+          "claim": {
+            "text": "In app settings, generate the Page verification URL and send it to your Page super admin, who must approve it within 30 days.",
+            "label": "sourced",
+            "source": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+            "quote": "Click Copy URL and send it to the Page super admin for verification.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Needs a Page super admin's identity and login."
+        },
+        {
+          "kind": "console",
+          "claim": {
+            "text": "On the Products tab, add 'Sign In with LinkedIn using OpenID Connect' and 'Share on LinkedIn' (which grants w_member_social).",
+            "label": "sourced",
+            "source": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/self-serve/share-on-linkedin",
+            "quote": "Select your app from My Apps, navigate to the Products tab, and add the Share on LinkedIn product which will grant you w_member_social.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Requires login and agreeing to product terms."
+        },
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "In the app's Auth tab, add https://backend.composio.dev/api/v1/auth-apps/add as an authorized redirect URL.",
+            "label": "sourced",
+            "source": "https://backend.composio.dev/api/v3.1/toolkits/linkedin",
+            "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Developer Portal requires your login."
+        },
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "Create a Composio LinkedIn auth config that uses your own credentials: paste the Client ID and Client Secret from the Auth tab and keep the scopes openid, profile, email, w_member_social.",
+            "label": "sourced",
+            "source": "https://backend.composio.dev/api/v3.1/toolkits/linkedin",
+            "quote": "default scopes: openid, profile, w_member_social, email",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "agent",
+          "takeoverReason": ""
+        },
+        {
+          "kind": "trap",
+          "claim": {
+            "text": "Requesting a scope whose product isn't added to the app makes the consent screen fail. Only add Page scopes to the auth config after the Community Management review is approved, and on that separate app.",
+            "label": "inferred",
+            "source": "",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "agent",
+          "takeoverReason": ""
+        }
+      ]
+    }
+  }
+}

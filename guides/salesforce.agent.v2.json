@@ -1,0 +1,446 @@
+{
+  "generatedAt": "2026-12-07",
+  "model": "claude-opus-5-5",
+  "run": {
+    "meetsBar": true,
+    "attempts": 2,
+    "apiCalls": 2,
+    "usage": {
+      "inputTokens": 539994,
+      "outputTokens": 18318,
+      "webSearches": 7,
+      "webFetches": 8
+    },
+    "costUsd": 2.596336,
+    "ms": 182393,
+    "issues": [],
+    "error": null
+  },
+  "facts": {
+    "input": "Salesforce",
+    "slug": "salesforce",
+    "found": true,
+    "fetchedAt": "2026-12-07T00:41:20.729Z",
+    "sources": [
+      "https://backend.composio.dev/api/v3.1/toolkits/salesforce"
+    ],
+    "errors": [],
+    "name": "Salesforce",
+    "managedOAuth": true,
+    "authSchemes": [
+      "OAUTH2",
+      "S2S_OAUTH2"
+    ],
+    "redirectUri": "https://backend.composio.dev/api/v1/auth-apps/add",
+    "defaultScopes": [
+      "full",
+      "refresh_token",
+      "openid"
+    ],
+    "managedAppScopes": [
+      "full",
+      "refresh_token",
+      "openid"
+    ]
+  },
+  "guide": {
+    "app": {
+      "name": "Salesforce",
+      "slug": "salesforce",
+      "website": "https://www.salesforce.com"
+    },
+    "decision": {
+      "needOwnApp": {
+        "text": "Not strictly. Composio's managed OAuth app already covers the default scopes (full, refresh_token, openid). Create your own app if you want your brand on the consent screen or want customer admins to trust and install an app published by you.",
+        "label": "sourced",
+        "source": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
+        "quote": "composio_managed_auth_schemes: [OAUTH2]",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "headline": {
+        "name": "Packaged External Client App, distributed outside AppExchange",
+        "scopes": [
+          "full",
+          "refresh_token",
+          "openid"
+        ],
+        "questions": {
+          "gated": {
+            "answer": "no",
+            "claim": {
+              "text": "No partner program or paid plan is needed. You can create External Client Apps in any org you administer, including a free Developer Edition org. Salesforce lists no program requirement for creating or packaging them.",
+              "label": "inferred",
+              "source": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+              "quote": "",
+              "verifiedOn": "2026-12-07",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          },
+          "dataReview": {
+            "answer": "no",
+            "claim": {
+              "text": "Salesforce has no per-scope data review for OAuth apps. Even 'full' gets no extra review, because access is limited by the connecting user's own permissions. The AppExchange security review applies only if you list on AppExchange, which is a separate path.",
+              "label": "inferred",
+              "source": "",
+              "quote": "",
+              "verifiedOn": "2026-12-07",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          },
+          "identityCheck": {
+            "answer": "no",
+            "claim": {
+              "text": "Salesforce documents no brand, domain or listing review before a packaged app can be installed by link. Instead, each customer admin decides whether to trust it (see customerGate).",
+              "label": "inferred",
+              "source": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+              "quote": "",
+              "verifiedOn": "2026-12-07",
+              "decisionCritical": true,
+              "resolveBy": ""
+            }
+          }
+        },
+        "tier": "easy",
+        "audience": "Public apps connecting many customer Salesforce orgs",
+        "blocker": {
+          "text": "Salesforce blocks new users from authorizing an app that isn't installed in their org. Unless a customer admin installs your app, or the connecting user has the Approve Uninstalled Connected Apps permission, users can't connect.",
+          "label": "sourced",
+          "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+          "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      },
+      "otherBundles": [
+        {
+          "name": "AppExchange-listed managed package",
+          "scopes": [
+            "full",
+            "refresh_token",
+            "openid"
+          ],
+          "questions": {
+            "gated": {
+              "answer": "unknown",
+              "claim": {
+                "text": "It isn't established whether listing on AppExchange requires a Salesforce partner agreement or paid partner terms.",
+                "label": "unknown",
+                "source": "",
+                "quote": "",
+                "verifiedOn": "2026-12-07",
+                "decisionCritical": true,
+                "resolveBy": "Check the ISVforce Guide (developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta) and the Salesforce Partner Community listing requirements."
+              }
+            },
+            "dataReview": {
+              "answer": "yes",
+              "claim": {
+                "text": "A public AppExchange listing requires passing the AppExchange security review of your package and integration. Third-party guides report this takes weeks.",
+                "label": "inferred",
+                "source": "",
+                "quote": "",
+                "verifiedOn": "2026-12-07",
+                "decisionCritical": true,
+                "resolveBy": ""
+              }
+            },
+            "identityCheck": {
+              "answer": "unknown",
+              "claim": {
+                "text": "Not checked, because the security review already makes this path 'hard'.",
+                "label": "unknown",
+                "source": "",
+                "quote": "",
+                "verifiedOn": "2026-12-07",
+                "decisionCritical": true,
+                "resolveBy": "ISVforce Guide listing requirements."
+              }
+            }
+          },
+          "tier": "unknown",
+          "audience": "Vendors wanting AppExchange discovery and trust",
+          "blocker": {
+            "text": "The AppExchange security review is the likely delay. Its official duration and fee aren't confirmed here, so treat it as weeks.",
+            "label": "unknown",
+            "source": "",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": "Salesforce Partner Community security review page."
+          }
+        }
+      ],
+      "effort": {
+        "text": "About 2–4 hours to create a packaged External Client App and connect it to Composio. Add roughly a day if you also build and promote a managed package for one-click customer installs.",
+        "label": "inferred",
+        "source": "",
+        "quote": "",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": false,
+        "resolveBy": ""
+      },
+      "approvalWait": {
+        "text": "Salesforce doesn't review unlisted apps, so you won't wait on Salesforce. New apps can take about 10 minutes to provision, per a third-party guide. The real wait is each customer admin installing your app.",
+        "label": "inferred",
+        "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+        "quote": "",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "customerGate": {
+        "value": "per_org_install",
+        "claim": {
+          "text": "Each customer org's admin must install your app (or your managed package) before regular users can connect. Only users with Approve Uninstalled Connected Apps, which System Administrators get by default, can skip this.",
+          "label": "sourced",
+          "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+          "quote": "After the connected app usage restriction is enforced in September 2025, this user permission grants access to use uninstalled connected apps, bypassing the new usage restriction.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      },
+      "recurringObligation": {
+        "text": "None found for an unlisted packaged app. Watch for Salesforce's announced end of support for classic connected apps; build on an External Client App to avoid a forced migration.",
+        "label": "sourced",
+        "source": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+        "quote": "Salesforce will be announcing End-of-Support (EOS) for existing Connected Apps soon.",
+        "verifiedOn": "2026-12-07",
+        "decisionCritical": true,
+        "resolveBy": ""
+      },
+      "irreversibleChoices": [
+        {
+          "text": "Distribution State (Local or Packaged) is fixed when you create the External Client App, according to a third-party guide. Pick Packaged for a multi-org app, or you'll have to create a new app with new credentials.",
+          "label": "inferred",
+          "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+          "quote": "",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        },
+        {
+          "text": "Promoting a managed package version to released can't be undone. The namespace and the Dev Hub org that owns the package are long-lived choices.",
+          "label": "inferred",
+          "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+          "quote": "",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        },
+        {
+          "text": "The org where you create the app becomes its permanent home. Customer orgs rely on its OAuth settings, so deleting the app or losing that org breaks every connection.",
+          "label": "inferred",
+          "source": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+          "quote": "",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": true,
+          "resolveBy": ""
+        }
+      ],
+      "launchRisks": [
+        {
+          "trigger": "Only if connecting users aren't admins and the customer hasn't installed your app",
+          "claim": {
+            "text": "Users are blocked with OAUTH_APPROVAL_ERROR_GENERIC. Plan admin-led onboarding for every new customer (see customerGate).",
+            "label": "sourced",
+            "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+            "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if you create the External Client App as Local",
+          "claim": {
+            "text": "Users from other orgs can't authorize a Local app. Only packaged apps work across orgs.",
+            "label": "sourced",
+            "source": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+            "quote": "Only packaged apps can be deployed to other orgs.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if you try to create a classic Connected App",
+          "claim": {
+            "text": "Since Spring '26, new connected apps can't be created without a Salesforce Support request, and that exception is going away. Use an External Client App.",
+            "label": "sourced",
+            "source": "https://help.salesforce.com/s/articleView?id=005228017&language=en_US&type=1",
+            "quote": "However, no new connected apps can be created with the Spring ‘26 release unless enabled by Salesforce Support.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if the refresh token policy expires idle tokens",
+          "claim": {
+            "text": "Connections that go unused for the idle period stop refreshing, and users must reconnect. Set 'valid until revoked' in the app's OAuth policies where available.",
+            "label": "inferred",
+            "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          }
+        },
+        {
+          "trigger": "Only if a customer's Salesforce edition lacks API access",
+          "claim": {
+            "text": "It isn't established here which customer editions allow API calls without an add-on. Customers on those editions may be unable to use the integration.",
+            "label": "unknown",
+            "source": "",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": "Check Salesforce Help's 'API access by edition' article before promising support to Professional Edition customers."
+          }
+        }
+      ],
+      "recommendation": "Create a Packaged External Client App now, since Salesforce has no review to wait on. Before launch, write an admin install guide or ship a released managed package, because each customer admin must install it. AppExchange review time is unknown, so start it early if you want a listing."
+    },
+    "waiting": {
+      "prepare": [
+        {
+          "text": "For the unlisted path, prepare customer-facing instructions: the install link or the OAuth Usage install steps, plus the permission note for custom admin profiles. That onboarding is the real 'review' your launch depends on.",
+          "label": "inferred",
+          "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+          "quote": "",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "rejectionReasons": [
+        {
+          "text": "There's no Salesforce rejection for an unlisted app. The documented rejection reasons and checklist for the AppExchange security review weren't confirmed from official pages.",
+          "label": "unknown",
+          "source": "",
+          "quote": "",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": "Salesforce Partner Community security review requirements page."
+        }
+      ],
+      "whileWaiting": [
+        {
+          "text": "While customer admins approve, test with a System Administrator user in a Developer Edition org. That profile can authorize uninstalled apps by default.",
+          "label": "sourced",
+          "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+          "quote": "This new user permission is automatically assigned to the System Administrator standard profile.",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ],
+      "ifRejected": [
+        {
+          "text": "If a customer admin won't install your app, their admin can instead create a Local External Client App in their own org and give you its key and secret for a separate Composio auth config.",
+          "label": "inferred",
+          "source": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+          "quote": "",
+          "verifiedOn": "2026-12-07",
+          "decisionCritical": false,
+          "resolveBy": ""
+        }
+      ]
+    },
+    "setup": {
+      "providerDocsUrl": "https://help.salesforce.com/s/articleView?id=xcloud.create_a_local_external_client_app.htm&language=en_US&type=5",
+      "items": [
+        {
+          "kind": "console",
+          "claim": {
+            "text": "In Setup, open External Client App Manager, create a new app and set Distribution State to Packaged. Don't start from 'New Connected App'.",
+            "label": "sourced",
+            "source": "https://help.salesforce.com/s/articleView?language=en_US&id=xcloud.external_client_apps.htm&type=5",
+            "quote": "Only packaged apps can be deployed to other orgs.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": true,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Requires logging in to your Salesforce org, and the distribution choice is irreversible."
+        },
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "Under Enable OAuth, set the Callback URL to Composio's redirect URI, https://backend.composio.dev/api/v1/auth-apps/add, unless you use a custom one in your auth config.",
+            "label": "sourced",
+            "source": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
+            "quote": "redirect_uri: https://backend.composio.dev/api/v1/auth-apps/add",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "agent",
+          "takeoverReason": ""
+        },
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "Select the OAuth scopes that match Composio's default auth config: full, refresh_token (shown with offline_access) and openid. Then enable 'require secret' for the web server and refresh token flows.",
+            "label": "sourced",
+            "source": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
+            "quote": "default scopes: full, refresh_token, openid",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "agent",
+          "takeoverReason": ""
+        },
+        {
+          "kind": "composio",
+          "claim": {
+            "text": "Copy the Consumer Key and Secret from the app's OAuth settings into a Composio Salesforce auth config using your own credentials. Salesforce may ask for a verification code before showing them.",
+            "label": "inferred",
+            "source": "",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Viewing the secret needs your Salesforce login and identity verification."
+        },
+        {
+          "kind": "trap",
+          "claim": {
+            "text": "If you ship the app in a managed package, set its policies on the Package Default tab; Settings tab values don't travel with the package. A new app may take about 10 minutes before OAuth works.",
+            "label": "inferred",
+            "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+            "quote": "",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "agent",
+          "takeoverReason": ""
+        },
+        {
+          "kind": "trap",
+          "claim": {
+            "text": "Custom admin profiles, including clones of System Administrator, don't get Approve Uninstalled Connected Apps automatically. An admin on such a profile still hits the block until the app is installed.",
+            "label": "sourced",
+            "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
+            "quote": "Custom profiles aren't automatically updated, including those previously cloned from the System Administrator standard profile.",
+            "verifiedOn": "2026-12-07",
+            "decisionCritical": false,
+            "resolveBy": ""
+          },
+          "actor": "you",
+          "takeoverReason": "Fixing it requires the customer's Salesforce admin to change their own org's permissions."
+        }
+      ]
+    }
+  }
+}
