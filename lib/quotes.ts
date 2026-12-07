@@ -33,7 +33,7 @@ export function normalize(s: string): string {
 export function quoteFound(quote: string, text: string): boolean {
   const parts = normalize(quote)
     .split(/\s*(?:\.\.\.|…)\s*/)
-    .map((p) => p.trim().replace(/[.:;,]+$/, "")) // a trailing period or colon is not evidence
+    .map((p) => p.trim().replace(/^[.:;,\s]+|[.:;,]+$/g, "")) // stray or trailing punctuation is not evidence
     .filter(Boolean);
   if (parts.length === 0) return false;
   const page = normalize(text);

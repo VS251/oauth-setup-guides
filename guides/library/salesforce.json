@@ -54,7 +54,7 @@
         "text": "Not strictly. Composio's managed OAuth app already covers the default scopes (full, refresh_token, openid). Create your own app if you want your brand on the consent screen or want customer admins to trust and install an app published by you.",
         "label": "sourced",
         "source": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
-        "quote": "composio_managed_auth_schemes: [OAUTH2]",
+        "quote": "composio_managed_auth_schemes: [OAUTH2]; managed app scopes: full, refresh_token, openid",
         "verifiedOn": "2026-12-07",
         "decisionCritical": true,
         "resolveBy": ""
@@ -107,10 +107,10 @@
         "tier": "easy",
         "audience": "Public apps connecting many customer Salesforce orgs",
         "blocker": {
-          "text": "Salesforce blocks new users from authorizing an app that isn't installed in their org. Unless a customer admin installs your app, or the connecting user has the Approve Uninstalled Connected Apps permission, users can't connect.",
-          "label": "sourced",
-          "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
-          "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+          "text": "Each customer org's admin must install your app's package before its users can authorize it, per a third-party setup guide. Salesforce documents this block for uninstalled classic connected apps; its External Client App pages don't state it directly.",
+          "label": "inferred",
+          "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+          "quote": "Your customer's admin opens the link and installs the package. After that, all users in their org can authorize your app.",
           "verifiedOn": "2026-12-07",
           "decisionCritical": true,
           "resolveBy": ""
@@ -196,10 +196,10 @@
       "customerGate": {
         "value": "per_org_install",
         "claim": {
-          "text": "Each customer org's admin must install your app (or your managed package) before regular users can connect. Only users with Approve Uninstalled Connected Apps, which System Administrators get by default, can skip this.",
-          "label": "sourced",
-          "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
-          "quote": "After the connected app usage restriction is enforced in September 2025, this user permission grants access to use uninstalled connected apps, bypassing the new usage restriction.",
+          "text": "Each customer org's admin must install your package before users can connect (third-party guide). For classic connected apps, users with Approve Uninstalled Connected Apps (System Administrators by default) can skip this; that isn't documented for External Client Apps.",
+          "label": "inferred",
+          "source": "https://help.merge.dev/en/articles/7035731-setting-up-salesforce-partner-credentials-for-oauth",
+          "quote": "Your customer's admin opens the link and installs the package. After that, all users in their org can authorize your app.",
           "verifiedOn": "2026-12-07",
           "decisionCritical": true,
           "resolveBy": ""
@@ -247,10 +247,10 @@
         {
           "trigger": "Only if connecting users aren't admins and the customer hasn't installed your app",
           "claim": {
-            "text": "Users are blocked with OAUTH_APPROVAL_ERROR_GENERIC. Plan admin-led onboarding for every new customer (see customerGate).",
+            "text": "Salesforce blocks uninstalled connected apps with OAUTH_APPROVAL_ERROR_GENERIC (\"app must be installed into org\"). If your External Client App fails this way, it is an install problem: plan admin-led onboarding.",
             "label": "sourced",
             "source": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
-            "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+            "quote": "Users without the \"Approve Uninstalled Connected Apps\" permission will see the error message \"OAUTH_APPROVAL_ERROR_GENERIC\".",
             "verifiedOn": "2026-12-07",
             "decisionCritical": true,
             "resolveBy": ""

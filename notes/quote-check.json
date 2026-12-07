@@ -105,7 +105,7 @@
       "path": "decision.needOwnApp",
       "dc": true,
       "url": "https://backend.composio.dev/api/v3.1/toolkits/gmail",
-      "quote": "composio_managed_auth_schemes: [\"OAUTH2\"]",
+      "quote": "composio_managed_auth_schemes: [OAUTH2]; managed app scopes: https://mail.google.com/",
       "result": "found",
       "note": "API values"
     },
@@ -153,8 +153,8 @@
       "app": "gmail",
       "path": "decision.otherBundles.0.blocker",
       "dc": true,
-      "url": "https://support.google.com/cloud/answer/13463817",
-      "quote": "Under User type, select Internal, and then click Save.",
+      "url": "https://support.google.com/cloud/answer/15549945?hl=en",
+      "quote": "Internal Projects associated with a Google Cloud Organization can configure Internal users to limit authorization requests to members of the organization. ... including high-risk Gmail and Drive scopes, might require additional configuration by your organization's administrators.",
       "result": "found"
     },
     {
@@ -423,25 +423,9 @@
       "path": "decision.needOwnApp",
       "dc": true,
       "url": "https://backend.composio.dev/api/v3.1/toolkits/salesforce",
-      "quote": "composio_managed_auth_schemes: [OAUTH2]",
+      "quote": "composio_managed_auth_schemes: [OAUTH2]; managed app scopes: full, refresh_token, openid",
       "result": "found",
       "note": "API values"
-    },
-    {
-      "app": "salesforce",
-      "path": "decision.headline.blocker",
-      "dc": true,
-      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
-      "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
-      "result": "found"
-    },
-    {
-      "app": "salesforce",
-      "path": "decision.customerGate.claim",
-      "dc": true,
-      "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
-      "quote": "After the connected app usage restriction is enforced in September 2025, this user permission grants access to use uninstalled connected apps, bypassing the new usage restriction.",
-      "result": "found"
     },
     {
       "app": "salesforce",
@@ -456,7 +440,7 @@
       "path": "decision.launchRisks.0.claim",
       "dc": true,
       "url": "https://help.salesforce.com/s/articleView?id=005132365&language=en_US&type=1",
-      "quote": "Any new user trying to access these same uninstalled apps will be blocked.",
+      "quote": "Users without the \"Approve Uninstalled Connected Apps\" permission will see the error message \"OAUTH_APPROVAL_ERROR_GENERIC\".",
       "result": "found"
     },
     {

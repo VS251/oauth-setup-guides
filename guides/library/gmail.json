@@ -70,7 +70,7 @@
         "text": "No for function: Composio's managed app has every scope in the default config, including https://mail.google.com/. You'd only need your own app to show your brand on Google's consent screen or to get your own quota.",
         "label": "sourced",
         "source": "https://backend.composio.dev/api/v3.1/toolkits/gmail",
-        "quote": "composio_managed_auth_schemes: [\"OAUTH2\"]",
+        "quote": "composio_managed_auth_schemes: [OAUTH2]; managed app scopes: https://mail.google.com/",
         "verifiedOn": "2026-12-07",
         "decisionCritical": true,
         "resolveBy": ""
@@ -189,10 +189,10 @@
           "tier": "easy",
           "audience": "Tools used only inside your own Workspace domain",
           "blocker": {
-            "text": "Only accounts in the project owner's Workspace domain can connect. Personal Gmail users and other companies can't use an internal app.",
+            "text": "Only members of the project's Google Cloud organization can connect; personal Gmail users and other companies get an org_internal error. Your Workspace admin may also need to allow internal apps to use restricted Gmail scopes.",
             "label": "sourced",
-            "source": "https://support.google.com/cloud/answer/13463817",
-            "quote": "Under User type, select Internal, and then click Save.",
+            "source": "https://support.google.com/cloud/answer/15549945?hl=en",
+            "quote": "Internal Projects associated with a Google Cloud Organization can configure Internal users to limit authorization requests to members of the organization. ... including high-risk Gmail and Drive scopes, might require additional configuration by your organization's administrators.",
             "verifiedOn": "2026-12-07",
             "decisionCritical": true,
             "resolveBy": ""

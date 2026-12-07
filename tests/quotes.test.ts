@@ -57,6 +57,12 @@ describe("quoteFound", () => {
     expect(quoteFound("Apps that access protected customer data ... data protection requirements.", page)).toBe(true);
     expect(quoteFound("data protection requirements … Apps that access", page)).toBe(false);
   });
+
+  // Protects: "sentence. ... next" collapsing to four dots (space-before-punctuation rule) and leaving a stray "." on a part.
+  it("accepts an ellipsis right after a full stop", () => {
+    const two = pageText("<p>First sentence here. Middle bit; last part follows.</p>");
+    expect(quoteFound("First sentence here. ... last part follows.", two)).toBe(true);
+  });
 });
 
 describe("apiValuesFound (Composio API claims quote JSON fields, not prose)", () => {
